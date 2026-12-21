@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Espresso Lab: Dial-In & Recipes | Lance Hedrick Method | threepscoot</title>
-  
+  <title>Espresso Lab: Zuriga E2-S & G2-GBW Modern Espresso | threepscoot</title>
+
+  <!-- Theme Engine (sync, zero-FOUC) -->
+  <script src="/assets/js/theme.js?v=3"></script>
+
   <!-- Shared Design System -->
-  <link rel="stylesheet" href="/assets/css/main.css?v=2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -16,7 +19,7 @@
 
   <style>
     .espresso-container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 2rem 1.25rem 5rem;
       width: 100%;
@@ -32,18 +35,19 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 0.9rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--bg-chip);
       color: var(--text-secondary);
       cursor: pointer;
       transition: all var(--transition-fast);
       text-align: left;
+      width: 100%;
     }
 
     .recipe-tab-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-chip-hover);
       color: var(--text-primary);
       border-color: var(--border-hover);
     }
@@ -52,41 +56,114 @@
       background: var(--accent-coffee-surface) !important;
       color: var(--accent-coffee);
       border-color: var(--accent-coffee) !important;
-      box-shadow: 0 0 20px var(--accent-coffee-glow);
+      box-shadow: 0 0 18px var(--accent-coffee-glow);
     }
 
-    /* Relative Grind Gauge */
+    .sensory-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: left;
+      width: 100%;
+    }
+
+    .sensory-chip:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+    }
+
+    .sensory-chip.active {
+      background: var(--accent-coffee-surface);
+      border-color: var(--accent-coffee);
+      box-shadow: 0 0 16px var(--accent-coffee-glow);
+    }
+
+    /* Zuriga G2-GBW 1–10 Stepless Ramp Gauge */
     .gauge-track {
       position: relative;
       width: 100%;
-      height: 12px;
-      background: #1e293b;
-      border-radius: 6px;
-      margin: 1.5rem 0 1rem;
+      height: 14px;
+      background: var(--bg-elevated);
+      border-radius: 7px;
+      margin: 1.5rem 0 0.75rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gauge-ramp-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 5.5%;
+      width: 39%;
+      border-radius: 7px 0 0 7px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.14));
+      pointer-events: none;
+    }
+
+    .gauge-range-band {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      background: rgba(245, 158, 11, 0.55);
+      border-radius: 5px;
+      transition: left var(--transition-normal), width var(--transition-normal);
+      z-index: 2;
     }
 
     .gauge-baseline-marker {
       position: absolute;
-      top: -4px;
-      left: 20%;
-      width: 2px;
-      height: 20px;
-      background: #f8fafc;
-      z-index: 2;
+      top: -6px;
+      width: 3px;
+      height: 26px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      z-index: 3;
+      transition: left var(--transition-normal);
     }
 
     .gauge-pin {
       position: absolute;
-      top: -6px;
-      width: 24px;
-      height: 24px;
+      top: -5px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: #f59e0b;
-      border: 3px solid #090d16;
-      box-shadow: 0 0 12px #f59e0b;
+      background: var(--accent-coffee);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 12px var(--accent-coffee-glow);
       transform: translateX(-50%);
       transition: left var(--transition-normal);
-      z-index: 3;
+      z-index: 4;
+    }
+
+    .dose-btn {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .dose-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .dose-btn.active {
+      background: var(--accent-coffee-surface);
+      border-color: var(--accent-coffee);
+      color: var(--accent-coffee);
     }
 
     details > summary {
@@ -107,309 +184,363 @@
 
   <!-- Main Container -->
   <main class="espresso-container">
-    
+
     <!-- Hero Header -->
-    <header class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: var(--accent-coffee-surface); color: var(--accent-coffee); border: 1px solid rgba(245, 158, 11, 0.25);">
-        <span>⚡</span> Pressurized Extraction & Modern Recipes
-      </div>
-      <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-        Espresso Extraction Lab
-      </h1>
-      <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        Master dialing in fundamentals, puck prep fluid dynamics, and explore high-ratio modern shot recipes based on Lance Hedrick's guides.
-      </p>
-      <div class="mt-4">
-        <a href="/coffee/" class="text-xs text-amber-400 hover:text-amber-300 font-medium inline-flex items-center gap-1">
-          ← Switch to Coffee Hub (Pour-Over vs. Espresso)
+    <header class="text-center mb-10">
+      <div class="mb-3">
+        <a href="/coffee/" class="text-xs text-amber-400 hover:underline font-medium inline-flex items-center gap-1">
+          ← Coffee Hub (Pour-Over vs. Espresso)
         </a>
       </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: var(--accent-coffee-surface); color: var(--accent-coffee); border: 1px solid var(--accent-coffee-border);">
+        <span>⚡</span> Tailored for Zuriga E2-S & G2-GBW
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
+        Modern Espresso Lab
+      </h1>
+      <p class="text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        High-clarity modern espresso methods (Lance Hedrick 2024–2026) engineered specifically around a <strong class="text-white">fixed 93°C / 9-bar</strong> machine and a <strong class="text-white">54mm flat-burr 0.1g GBW</strong> grinder.
+      </p>
     </header>
 
-    <!-- SECTION 1: THE BASICS TO DIAL-IN FIRST -->
-    <section class="ts-card coffee-card mb-12 p-4 sm:p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <!-- SECTION 1: ZURIGA HARDWARE & FIXED-9-BAR PHYSICS -->
+    <section class="ts-card coffee-card mb-10 p-4 sm:p-6 md:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
         <div>
-          <span class="ts-badge ts-badge-coffee mb-2">Step 1: The Foundation</span>
-          <h2 class="text-2xl md:text-3xl font-bold text-white">Espresso Dial-In Basics</h2>
-          <p class="text-xs text-slate-400 mt-1">
-            Lance Hedrick's 3-step variable isolation hierarchy. Learn how to calibrate standard espresso before moving to specialty recipes.
-          </p>
+          <span class="ts-badge ts-badge-coffee mb-1.5">Hardware Profile</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Your Rig: Zuriga E2-S + G2-GBW</h2>
         </div>
+        <span class="text-[11px] font-mono text-slate-400">Fixed Temp & Pressure Workflow</span>
       </div>
 
-      <!-- Foundation Variables Grid -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1">1. Fixed Dose (In)</div>
-          <div class="text-xl font-bold text-white font-mono">18.0 g</div>
-          <p class="text-xs text-slate-400 mt-1">Determined by your basket capacity (18g double basket). Never adjust dose while dialing.</p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1">2. Target Yield (Out)</div>
-          <div class="text-xl font-bold text-white font-mono">36.0 g</div>
-          <p class="text-xs text-slate-400 mt-1">1:2 baseline ratio. Always manually stop your scale when it hits your target yield.</p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1">3. Target Time Window</div>
-          <div class="text-xl font-bold text-white font-mono">25 – 30 s</div>
-          <p class="text-xs text-slate-400 mt-1">Diagnostic benchmark. If flow hits 36g in 27s, your flow resistance is calibrated.</p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1">4. Primary Adjustment</div>
-          <div class="text-xl font-bold text-white font-mono">Grind Size</div>
-          <p class="text-xs text-slate-400 mt-1">The only variable you touch to move brew time into the 25–30s window.</p>
-        </div>
-      </div>
-
-      <!-- Puck Prep & Flow Diagnostics -->
-      <div class="grid lg:grid-cols-12 gap-6">
-        <!-- Puck Prep -->
-        <div class="lg:col-span-6 p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800">
-          <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-            <span>🛡️</span> Puck Prep Checklist (Channel Prevention)
-          </h3>
-          <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-            At 9 bar pressure (~130 PSI), water aggressively finds the path of least resistance. Micro-channelling ruins dial-in by creating simultaneous sourness and harsh astringency.
-          </p>
-
-          <div class="space-y-3 text-xs">
-            <div class="flex items-start gap-3 p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
-              <span class="text-amber-400 font-bold">•</span>
-              <div>
-                <span class="font-semibold text-white">Dosing Funnel:</span> Prevents grounds overflow and ensures clean basket edges before distribution.
-              </div>
+      <div class="grid md:grid-cols-2 gap-4 sm:gap-5 mb-5">
+        <!-- E2-S Specs -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-white text-base">Zuriga E2-S (Machine)</h3>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/40 text-amber-400 border border-amber-900/60">Gen 2 • 58mm</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs mb-3">
+            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 uppercase">Brew Temp</div>
+              <div class="font-mono font-bold text-white">93°C Fixed</div>
+              <div class="text-[10px] text-slate-400">Thick-film, &gt;10×/s check</div>
             </div>
-            <div class="flex items-start gap-3 p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
-              <span class="text-amber-400 font-bold">•</span>
-              <div>
-                <span class="font-semibold text-white">Deep WDT (0.35mm needles):</span> Stir down to the basket bottom in concentric circles to break electrostatic clumps.
-              </div>
+            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 uppercase">Pump Ceiling</div>
+              <div class="font-mono font-bold text-white">9 bar Fixed</div>
+              <div class="text-[10px] text-slate-400">No OPV / no native PI</div>
             </div>
-            <div class="flex items-start gap-3 p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
-              <span class="text-amber-400 font-bold">•</span>
-              <div>
-                <span class="font-semibold text-white">Gentle Tap & Flat Level Tamp:</span> One vertical tap on the mat to settle the bed, followed by a flat, level tamp. (You cannot "over-tamp").
-              </div>
-            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+            <strong class="text-amber-400">Manual Pre-Infusion ("Bloom") Workaround:</strong> Lock portafilter → run pump <strong class="font-mono">1–2s</strong> → stop → wait <strong class="font-mono">5s</strong> to saturate the puck → start full extraction.
           </div>
         </div>
 
-        <!-- Flow Diagnostics -->
-        <div class="lg:col-span-6 p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between">
-          <div>
-            <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <span>⏱️</span> Flow Rate Diagnostics (25–30s Window)
-            </h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-              Extraction time is an <strong>indicator of flow resistance</strong>. Use 25–30s as a baseline guideline, not an inflexible dogma:
-            </p>
-
-            <div class="space-y-2 text-xs">
-              <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3">
-                <div>
-                  <div class="font-semibold text-white">Under 20s (Gushing / Fast Flow)</div>
-                  <div class="text-slate-400 text-[11px] mt-0.5">Flow resistance too low. Sour, salty, thin, underdeveloped flavors.</div>
-                </div>
-                <span class="text-amber-400 font-mono font-bold">→ Grind Finer</span>
-              </div>
-
-              <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3">
-                <div>
-                  <div class="font-semibold text-white">Over 35s (Choked / Dripping Flow)</div>
-                  <div class="text-slate-400 text-[11px] mt-0.5">Flow resistance excessive. Bitter, astringent, dry sandpaper tongue feel.</div>
-                </div>
-                <span class="text-amber-400 font-mono font-bold">→ Grind Coarser</span>
-              </div>
-
-              <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3">
-                <div>
-                  <div class="font-semibold text-white">Fast Time + Bitter & Dry Astringency</div>
-                  <div class="text-slate-400 text-[11px] mt-0.5">Severe channelling! High pressure carving cracks through un-WDT'd puck.</div>
-                </div>
-                <span class="text-sky-400 font-mono font-bold">→ Fix WDT Prep</span>
-              </div>
+        <!-- G2-GBW Specs -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-white text-base">Zuriga G2-GBW (Grinder)</h3>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/40 text-amber-400 border border-amber-900/60">54mm Flat</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs mb-3">
+            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 uppercase">GBW Precision</div>
+              <div class="font-mono font-bold text-white">0.1 g Steps</div>
+              <div class="text-[10px] text-slate-400">1,200 RPM steel burrs</div>
             </div>
+            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 uppercase">Dial Scale</div>
+              <div class="font-mono font-bold text-white">1–10 Stepless</div>
+              <div class="text-[10px] text-slate-400">Internal ramp profile</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+            <strong class="text-amber-400">Workflow Tip:</strong> Total retention is <strong class="font-mono">~1.5g</strong> (~1.2g temporary) — purge <strong class="font-mono">1.5–2g</strong> when jumping between Normale and Turbo/Allongé. Always turn finer while the motor runs.
+          </div>
+        </div>
+      </div>
+
+      <!-- The 4 Active Levers on Fixed Hardware -->
+      <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">
+          Your 4 Active Modern Espresso Levers (Since 93°C & 9-Bar Max Are Fixed)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="font-bold text-white mb-0.5">1. G2-GBW Grind Dial</div>
+            <p class="text-slate-400 leading-relaxed">Pressure = flow × resistance. Grinding coarser drops <em>effective puck pressure</em> to ~4–6 bar automatically.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="font-bold text-white mb-0.5">2. Ratio / Yield (Scale)</div>
+            <p class="text-slate-400 leading-relaxed">At fixed 93°C, pushing 1:2.5–1:4.5 cleanly extracts light roasts without needing 96°C water.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="font-bold text-white mb-0.5">3. 0.1g GBW Dose</div>
+            <p class="text-slate-400 leading-relaxed">Drop to 16–17g for a shallower, lower-resistance puck that extracts faster and sweeter on 54mm flats.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="font-bold text-white mb-0.5">4. Puck Prep & Modifiers</div>
+            <p class="text-slate-400 leading-relaxed">Deep 0.35mm WDT, flat tamp, Zuriga 2s+5s manual bloom, and optional 58mm bottom paper filter.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: INTERACTIVE ESPRESSO RECIPE EXPLORER -->
-    <section class="mb-14">
+    <!-- SECTION 2: MODERN-FIRST ESPRESSO RECIPE EXPLORER -->
+    <section class="mb-12">
       <div class="flex items-center gap-3 mb-2">
-        <h2 class="text-2xl font-bold text-white">2. Modern Espresso Recipes & Relative Grind Shift</h2>
-        <span class="h-0.5 flex-1 bg-gradient-to-r from-amber-500/40 to-transparent"></span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Modern Espresso Recipes & G2-GBW Dial Map</h2>
+        <span class="h-0.5 flex-1 bg-gradient-to-r from-amber-500/40 to-transparent hidden sm:block"></span>
       </div>
-      <p class="text-sm text-slate-400 mb-6">
-        Based on Lance Hedrick's recipe deep-dive. Each style changes ratio, target contact time, and specifically <strong>grind size relative to your dialed-in standard espresso baseline</strong>.
+      <p class="text-xs sm:text-sm text-slate-400 mb-5">
+        Dial in your classic <strong>Normale (1:2)</strong> baseline once — then every modern style computes its target <strong class="text-amber-400">G2-GBW dial range</strong> and <strong class="text-amber-400">exact scale yield</strong> relative to it.
       </p>
 
-      <!-- Dose Controls -->
-      <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="text-xs text-slate-400 font-medium">Baseline Basket Dose:</span>
-          <div class="flex items-center gap-1.5">
-            <button class="dose-btn px-3 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:text-white" data-dose="15">15g</button>
-            <button class="dose-btn px-3 py-1 text-xs rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 font-bold" data-dose="18">18g (Default)</button>
-            <button class="dose-btn px-3 py-1 text-xs rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:text-white" data-dose="20">20g</button>
+      <!-- Persistent Hardware Calibration Bar -->
+      <div class="ts-card p-4 mb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Baseline G2-GBW Setting -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="baseline-input" class="text-xs font-semibold text-slate-300">Your G2-GBW Normale Baseline</label>
+              <span class="text-[11px] font-mono text-amber-400">Dial: <strong id="baseline-display">2.2</strong></span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input type="range" id="baseline-slider" min="1.0" max="6.0" step="0.1" value="2.2" class="flex-1 accent-amber-500 min-w-0">
+              <input type="number" id="baseline-input" min="1.0" max="6.0" step="0.1" value="2.2" class="ts-input w-16 px-2 py-1 text-xs font-mono text-center font-bold">
+            </div>
           </div>
-        </div>
-        <div class="flex items-center gap-3 flex-1 max-w-xs">
-          <input type="range" id="dose-slider" min="14" max="22" step="0.5" value="18" class="w-full accent-amber-500">
-          <span id="dose-display" class="text-xs font-mono font-bold text-amber-400 min-w-[40px]">18.0g</span>
+
+          <!-- GBW Dose Controls -->
+          <div class="lg:col-span-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-semibold text-slate-300">GBW Basket Dose</span>
+              <span id="dose-display" class="text-[11px] font-mono font-bold text-amber-400">18.0 g</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" class="dose-btn" data-dose="16">16.0g</button>
+              <button type="button" class="dose-btn active" data-dose="18">18.0g</button>
+              <button type="button" class="dose-btn" data-dose="20">20.0g</button>
+              <input type="range" id="dose-slider" min="14.0" max="22.0" step="0.1" value="18.0" class="flex-1 min-w-[90px] accent-amber-500">
+            </div>
+          </div>
+
+          <!-- Reset -->
+          <div class="lg:col-span-2 flex lg:justify-end">
+            <button type="button" id="reset-cal-btn" class="ts-btn ts-btn-secondary text-[11px] py-1.5 px-3 w-full lg:w-auto">
+              Reset 2.2 / 18g
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Recipe Selectors & Details Grid -->
+      <!-- Recipe Selector & Detail Workspace -->
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <!-- Recipe Buttons List -->
-        <div class="lg:col-span-4 space-y-2">
-          <button class="recipe-tab-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-850 transition-all" data-recipe="ristretto">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-sm">Ristretto</span>
-              <span class="text-xs font-mono text-amber-400">-1.5 Clicks</span>
-            </div>
-            <div class="text-[11px] text-slate-400">1:1 – 1:1.5 • Syrupy, thick, intense body</div>
-          </button>
 
-          <button class="recipe-tab-btn active w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-850 transition-all" data-recipe="normale">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-sm">Normale (Standard)</span>
-              <span class="text-xs font-mono text-amber-400">±0 Baseline</span>
-            </div>
-            <div class="text-[11px] text-slate-400">1:2 – 1:2.5 • Baseline reference shot</div>
-          </button>
-
-          <button class="recipe-tab-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-850 transition-all" data-recipe="lungo">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-sm">Lungo</span>
-              <span class="text-xs font-mono text-amber-400">+1.5 Clicks</span>
-            </div>
-            <div class="text-[11px] text-slate-400">1:3 – 1:3.5 • Traditional extended extraction</div>
-          </button>
-
-          <button class="recipe-tab-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-850 transition-all" data-recipe="turbo">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-sm">Turbo Shot ⚡</span>
-              <span class="text-xs font-mono text-amber-400">+4 Clicks</span>
-            </div>
-            <div class="text-[11px] text-slate-400">1:2.5 – 1:3 • 12–16s • 6 bar fast flow</div>
-          </button>
-
-          <button class="recipe-tab-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-850 transition-all" data-recipe="allonge">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-sm">Allongé</span>
-              <span class="text-xs font-mono text-amber-400">+5.5 Clicks</span>
-            </div>
-            <div class="text-[11px] text-slate-400">1:4 – 1:5 • High-extraction light roast favorite</div>
-          </button>
-
-          <button class="recipe-tab-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-850 transition-all" data-recipe="sprover">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white text-sm">Sprover (Espresso-Filter)</span>
-              <span class="text-xs font-mono text-amber-400">+10 Clicks</span>
-            </div>
-            <div class="text-[11px] text-slate-400">1:10 – 1:12 • Espresso-filter hybrid</div>
-          </button>
-        </div>
-
-        <!-- Recipe Deep-Dive Display Card -->
-        <div class="lg:col-span-8 p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between">
+        <!-- Left: Recipe Tabs (Modern First, Classic Second) -->
+        <div class="lg:col-span-4 space-y-4">
           <div>
-            <!-- Header & Key Metrics -->
-            <div class="flex flex-wrap items-center justify-between pb-4 mb-4 border-b border-slate-800 gap-2">
-              <div>
-                <h3 id="rec-title" class="text-2xl font-bold text-white">Normale (Standard Espresso)</h3>
-                <div id="rec-ratio-str" class="text-xs text-amber-400 font-mono mt-0.5">Ratio: 1:2 (18.0g in → 36.0g out)</div>
-              </div>
-              <span id="rec-badge" class="ts-badge ts-badge-coffee font-mono text-xs">Standard Reference</span>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-2 px-1">
+              Modern Espresso (E2-S Focus)
             </div>
+            <div class="space-y-1.5" id="modern-recipe-list"></div>
+          </div>
 
-            <!-- Visual Relative Grind Shift Gauge -->
-            <div class="mb-6 p-3 sm:p-4 rounded-xl bg-slate-950 border border-slate-800">
-              <div class="flex flex-wrap justify-between items-center gap-1.5 text-xs">
-                <span class="text-slate-300 font-semibold">Grind Size Relative to Dialed Standard Espresso:</span>
-                <span id="rec-grind-shift-text" class="font-mono font-bold text-amber-400">±0 Baseline (Dialed)</span>
-              </div>
-
-              <!-- Visual Track -->
-              <div class="gauge-track">
-                <div class="gauge-baseline-marker" title="Baseline Standard Espresso"></div>
-                <div id="gauge-pin" class="gauge-pin" style="left: 20%;"></div>
-              </div>
-
-              <div class="flex justify-between text-[9px] sm:text-[10px] text-slate-500 font-mono">
-                <span>-2 Finer<span class="hidden sm:inline"> (Ristretto)</span></span>
-                <span class="text-slate-300">Baseline<span class="hidden sm:inline"> (Normale)</span></span>
-                <span>+4 Coarser<span class="hidden sm:inline"> (Turbo)</span></span>
-                <span>+10 Coarser<span class="hidden sm:inline"> (Sprover)</span></span>
-              </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2 px-1">
+              Classic Reference Shots
             </div>
-
-            <!-- Parameters Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                <div class="text-[10px] text-slate-400 font-semibold uppercase">Dose In</div>
-                <div id="rec-dose-out" class="text-base font-bold text-white font-mono">18.0 g</div>
-              </div>
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                <div class="text-[10px] text-slate-400 font-semibold uppercase">Target Yield</div>
-                <div id="rec-yield-out" class="text-base font-bold text-amber-400 font-mono">36.0 g</div>
-              </div>
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                <div class="text-[10px] text-slate-400 font-semibold uppercase">Target Time</div>
-                <div id="rec-time-out" class="text-base font-bold text-sky-400 font-mono">25 – 30 s</div>
-              </div>
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                <div class="text-[10px] text-slate-400 font-semibold uppercase">Pressure Profile</div>
-                <div id="rec-pressure-out" class="text-base font-bold text-slate-200 font-mono">9 bar</div>
-              </div>
-            </div>
-
-            <!-- Commentary & Science -->
-            <div class="space-y-3 text-xs leading-relaxed">
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
-                <span class="font-bold text-white">Flavor Profile: </span>
-                <span id="rec-flavor" class="text-slate-300">Balanced concentration of oils, aromatics, and caramelized sugars with velvety crema.</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
-                <span class="font-bold text-amber-400">Lance's Brewing Insight: </span>
-                <span id="rec-notes" class="text-slate-400">Always dial this in first with your bean before attempting higher ratio modern shots.</span>
-              </div>
-            </div>
+            <div class="space-y-1.5" id="classic-recipe-list"></div>
           </div>
         </div>
 
+        <!-- Right: Active Recipe Deep-Dive Card -->
+        <div class="lg:col-span-8 ts-card coffee-card p-4 sm:p-6">
+          <!-- Header -->
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-4 border-b border-slate-800">
+            <div>
+              <h3 id="rec-title" class="text-xl sm:text-2xl font-bold text-white">Modern Espresso</h3>
+              <div id="rec-ratio-str" class="text-xs text-amber-400 font-mono mt-0.5">Ratio: 1:2.5 (18.0g → 45.0g)</div>
+            </div>
+            <span id="rec-badge" class="ts-badge ts-badge-coffee font-mono text-[11px]">Daily Light/Med</span>
+          </div>
+
+          <!-- Visual Zuriga G2-GBW 1–10 Ramp Gauge -->
+          <div class="mb-5 p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="flex flex-wrap justify-between items-center gap-1.5 text-xs mb-1">
+              <span class="text-slate-300 font-semibold">Est. G2-GBW Dial (1–10 Stepless Ramp)</span>
+              <span id="rec-dial-range" class="font-mono font-bold text-amber-400">2.4 – 2.7 (+0.2 to +0.5)</span>
+            </div>
+
+            <div class="gauge-track" aria-label="Zuriga G2-GBW dial gauge">
+              <div class="gauge-ramp-zone" title="Precision espresso ramp zone (1.5–4.5)"></div>
+              <div id="gauge-range-band" class="gauge-range-band" style="left: 15%; width: 4%;"></div>
+              <div id="gauge-baseline-marker" class="gauge-baseline-marker" style="left: 13.3%;" title="Your Normale Baseline"></div>
+              <div id="gauge-pin" class="gauge-pin" style="left: 17%;"></div>
+            </div>
+
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+              <span>1<span class="hidden sm:inline"> Finer</span></span>
+              <span>3</span>
+              <span>5<span class="hidden sm:inline"> Coarse</span></span>
+              <span>7</span>
+              <span>10</span>
+            </div>
+            <div class="flex flex-wrap justify-between items-center gap-2 mt-2 text-[10px] text-slate-400 font-mono">
+              <span>│ White line = Baseline (<span id="gauge-baseline-label">2.2</span>)</span>
+              <span>● Amber band = Target dial range</span>
+            </div>
+          </div>
+
+          <!-- Interactive Ratio Fine-Tuner -->
+          <div class="mb-5 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex flex-wrap justify-between items-center gap-2 text-xs mb-2">
+              <label for="recipe-ratio-slider" class="font-semibold text-slate-300">Fine-Tune Brew Ratio (1:x)</label>
+              <span class="font-mono font-bold text-amber-400">1:<span id="recipe-ratio-val">2.5</span> → <span id="recipe-yield-inline">45g</span> out</span>
+            </div>
+            <input type="range" id="recipe-ratio-slider" min="2.3" max="3.0" step="0.1" value="2.5" class="w-full accent-amber-500">
+          </div>
+
+          <!-- Key Output Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-semibold uppercase">GBW Dose</div>
+              <div id="rec-dose-out" class="text-base font-bold text-white font-mono">18.0 g</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-semibold uppercase">Stop Scale At</div>
+              <div id="rec-yield-out" class="text-base font-bold text-amber-400 font-mono">45 g</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-semibold uppercase">Time Output</div>
+              <div id="rec-time-out" class="text-sm font-bold text-sky-400 font-mono">22 – 28 s</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-semibold uppercase">Eff. Pressure</div>
+              <div id="rec-pressure-out" class="text-sm font-bold text-emerald-400 font-mono">~8–9 bar</div>
+            </div>
+          </div>
+
+          <!-- Notes & Technique -->
+          <div class="space-y-2.5 text-xs leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="font-bold text-white">Cup Profile: </span>
+              <span id="rec-flavor" class="text-slate-300"></span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="font-bold text-amber-400">Zuriga E2-S + G2-GBW Execution: </span>
+              <span id="rec-zuriga-tip" class="text-slate-300"></span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="font-bold text-sky-400">Lance Hedrick Physics Note: </span>
+              <span id="rec-notes" class="text-slate-400"></span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" id="prefill-log-btn" class="ts-btn ts-btn-secondary text-xs py-1.5 px-3">
+              Copy Recipe → Log Form ↓
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 3: SHOT TIMER & STOPWATCH -->
-    <section class="grid lg:grid-cols-12 gap-8 mb-12">
+    <!-- SECTION 3: ZURIGA-ACTIONABLE SENSORY TROUBLESHOOTING -->
+    <section class="ts-card coffee-card mb-12 p-4 sm:p-6 md:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="ts-badge ts-badge-coffee mb-1.5">Taste-Driven Fixes</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Sensory Troubleshooting (E2-S + G2-GBW Only)</h2>
+          <p class="text-xs text-slate-400 mt-1">No "raise PID to 96°C" or "turn OPV to 6 bar" — every fix uses levers you physically have.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 space-y-2">
+          <button type="button" class="sensory-chip active" data-esp-diag="sour">
+            <span class="text-lg">🍋</span>
+            <div>
+              <div class="text-white font-semibold text-sm">Sour / Sharp / Hollow</div>
+              <div class="text-[11px] text-slate-400">Bright but thin, quick acidic finish</div>
+            </div>
+          </button>
+          <button type="button" class="sensory-chip" data-esp-diag="astringent">
+            <span class="text-lg">🏜️</span>
+            <div>
+              <div class="text-white font-semibold text-sm">Astringent / Dry / Chalky</div>
+              <div class="text-[11px] text-slate-400">Sandpaper tongue dryness (channeling defect)</div>
+            </div>
+          </button>
+          <button type="button" class="sensory-chip" data-esp-diag="bitter">
+            <span class="text-lg">☕</span>
+            <div>
+              <div class="text-white font-semibold text-sm">Bitter / Ashy / Heavy</div>
+              <div class="text-[11px] text-slate-400">Lingering roasty burn at back of tongue</div>
+            </div>
+          </button>
+          <button type="button" class="sensory-chip" data-esp-diag="gushing">
+            <span class="text-lg">💨</span>
+            <div>
+              <div class="text-white font-semibold text-sm">Gushing Fast (&lt;15s on Normale)</div>
+              <div class="text-[11px] text-slate-400">Blonding immediately, watery crema</div>
+            </div>
+          </button>
+          <button type="button" class="sensory-chip" data-esp-diag="choked">
+            <span class="text-lg">🪨</span>
+            <div>
+              <div class="text-white font-semibold text-sm">Choked / Dripping (&gt;40s)</div>
+              <div class="text-[11px] text-slate-400">Slow black drops, puck compacts hard</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <h3 id="esp-diag-title" class="text-lg font-bold text-white">Under-Extracted at Fixed 93°C</h3>
+            <span id="esp-diag-badge" class="ts-badge ts-badge-coffee font-mono text-[11px]">Extend Ratio First</span>
+          </div>
+          <p id="esp-diag-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs">
+            <div class="font-bold text-amber-400 uppercase tracking-wider text-[10px] mb-1">1. Primary Zuriga Fix</div>
+            <div id="esp-diag-fix1" class="text-white font-semibold font-mono"></div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs">
+            <div class="font-bold text-sky-400 uppercase tracking-wider text-[10px] mb-1">2. Secondary Fix (If Still Sour/Harsh)</div>
+            <div id="esp-diag-fix2" class="text-slate-300 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SHOT TIMER & DIAL-IN LOG -->
+    <section class="grid lg:grid-cols-12 gap-6 mb-12">
+      <!-- Shot Timer with Zuriga Bloom Mode -->
       <div class="lg:col-span-6 ts-card coffee-card p-4 sm:p-6 flex flex-col justify-between">
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
               <span>⏱️</span> Shot Extraction Timer
             </h3>
-            <span id="timer-target-pill" class="text-xs font-mono text-amber-400 bg-amber-950/40 px-2.5 py-1 rounded-full border border-amber-900/60">Target: 25-30s</span>
+            <span id="timer-target-pill" class="text-[11px] font-mono text-amber-400 bg-amber-950/40 px-2.5 py-1 rounded-full border border-amber-900/60">Target: 22–28s</span>
           </div>
-          <p class="text-xs text-slate-400 mb-6">
-            Time your shot from the moment pump activation begins until you cut the flow.
-          </p>
 
-          <div class="text-center py-6 bg-slate-900/80 rounded-2xl border border-slate-800 mb-6">
-            <div id="shot-timer-display" class="text-6xl font-extrabold font-mono text-white tracking-wider">00.0</div>
+          <label class="inline-flex items-center gap-2 text-xs text-slate-300 mb-4 cursor-pointer select-none">
+            <input type="checkbox" id="bloom-mode-toggle" class="accent-amber-500 w-4 h-4">
+            <span>Enable <strong>Zuriga Manual Bloom Cue</strong> (2s Wet → 5s Soak → Pull)</span>
+          </label>
+
+          <div class="text-center py-6 bg-slate-900/80 rounded-2xl border border-slate-800 mb-5">
+            <div id="shot-timer-display" class="text-5xl sm:text-6xl font-extrabold font-mono text-white tracking-wider">00.0</div>
             <div id="shot-timer-status" class="text-xs font-bold uppercase tracking-wider text-amber-400 mt-3">Ready to Pull</div>
+            <div id="shot-timer-sub" class="text-[11px] text-slate-400 mt-1 px-3">Start at pump activation; stop scale at target yield.</div>
           </div>
         </div>
 
         <div class="flex gap-3">
-          <button id="shot-timer-start" class="ts-btn ts-btn-primary flex-1">Start Shot Timer</button>
-          <button id="shot-timer-reset" class="ts-btn ts-btn-secondary">Reset</button>
+          <button type="button" id="shot-timer-start" class="ts-btn ts-btn-primary flex-1">Start Shot Timer</button>
+          <button type="button" id="shot-timer-reset" class="ts-btn ts-btn-secondary">Reset</button>
         </div>
       </div>
 
@@ -417,57 +548,82 @@
       <div class="lg:col-span-6 ts-card coffee-card p-4 sm:p-6 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="text-xl font-bold text-white flex items-center gap-2">
-              <span>📓</span> Espresso Dial-In Log
+            <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <span>📓</span> Zuriga Dial-In Log
             </h3>
             <div class="flex gap-2">
-              <button id="export-espresso-btn" class="ts-btn ts-btn-secondary text-[11px] py-1 px-2.5">Export JSON</button>
+              <button type="button" id="export-espresso-btn" class="ts-btn ts-btn-secondary text-[11px] py-1 px-2.5">Export JSON</button>
+              <button type="button" id="clear-espresso-btn" class="ts-btn ts-btn-secondary text-[11px] py-1 px-2.5 text-rose-400">Clear</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-            <input type="text" id="log-bean" placeholder="Coffee Bean / Origin" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs outline-none focus:border-amber-400">
-            <input type="text" id="log-grind" placeholder="Grinder setting (e.g. 14.5 / 2.1)" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs outline-none focus:border-amber-400">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
-            <input type="text" id="log-inout" placeholder="18g in / 36g out" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs outline-none focus:border-amber-400">
-            <input type="text" id="log-time" placeholder="Time (e.g. 27s)" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs outline-none focus:border-amber-400">
-            <select id="log-result" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs outline-none focus:border-amber-400">
-              <option value="Dialed In 🌟">Dialed In 🌟</option>
-              <option value="Fast / Sour">Fast / Sour</option>
-              <option value="Slow / Bitter">Slow / Bitter</option>
-              <option value="Channelling">Channelling</option>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
+            <input type="text" id="log-bean" placeholder="Bean / Roaster" class="ts-input p-2 text-xs">
+            <select id="log-recipe" class="ts-input p-2 text-xs">
+              <option value="Modern Espresso">Modern Espresso</option>
+              <option value="Turbo Shot">Turbo Shot</option>
+              <option value="Blooming Shot">Blooming (2s+5s)</option>
+              <option value="Allongé">Allongé</option>
+              <option value="Sprover">Sprover</option>
+              <option value="Normale">Normale (1:2)</option>
+              <option value="Ristretto">Ristretto</option>
+              <option value="Lungo">Lungo</option>
             </select>
           </div>
-          <button id="save-espresso-log" class="ts-btn ts-btn-primary w-full text-xs font-bold py-2 mb-3">Save Extraction</button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
+            <input type="text" id="log-grind" placeholder="G2-GBW dial (e.g. 2.5)" class="ts-input p-2 text-xs font-mono">
+            <input type="text" id="log-inout" placeholder="18.0g in / 45g out" class="ts-input p-2 text-xs font-mono">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+            <input type="text" id="log-time" placeholder="Time (e.g. 24s)" class="ts-input p-2 text-xs font-mono">
+            <select id="log-result" class="ts-input p-2 text-xs">
+              <option value="Dialed In 🌟">Dialed In 🌟</option>
+              <option value="Sweet / High Clarity">Sweet / High Clarity</option>
+              <option value="Sour / Needs Ratio">Sour / Needs Ratio</option>
+              <option value="Astringent / Channel">Astringent / Channel</option>
+              <option value="Slow / Bitter">Slow / Bitter</option>
+            </select>
+          </div>
+          <button type="button" id="save-espresso-log" class="ts-btn ts-btn-primary w-full text-xs font-bold py-2 mb-3">Save Extraction</button>
 
-          <div id="espresso-logs-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+          <div id="espresso-logs-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- Technical Accordions -->
-    <section class="space-y-4">
+    <!-- SECTION 5: TECHNICAL ACCORDIONS -->
+    <section class="space-y-3.5">
       <details class="ts-card p-4 sm:p-5 cursor-pointer">
-        <summary class="font-bold text-base sm:text-lg flex justify-between items-center text-amber-400 gap-2">
-          <span>The Turbo Shot: Why Coarser & Faster Extracts More</span>
-          <span class="arrow-down transition-transform duration-300 text-xs text-slate-400">▼</span>
+        <summary class="font-bold text-sm sm:text-base flex justify-between items-center text-amber-400 gap-2">
+          <span>Why Turbo & Modern Shots Work on a Fixed 9-Bar / 93°C Zuriga E2-S</span>
+          <span class="arrow-down transition-transform duration-300 text-xs text-slate-400 shrink-0">▼</span>
         </summary>
-        <div class="pt-4 mt-4 border-t border-slate-800 text-slate-300 text-sm space-y-3 leading-relaxed">
-          <p>The Turbo Shot was mathematically modeled by Dr. Christopher Hendon and coffee researcher Michael Cameron, and widely popularized by Lance Hedrick. Traditional wisdom held that grinding finer always yields higher extraction.</p>
-          <p>However, once you grind finer than a critical threshold, uneven flow, local compaction, and fines clogging create micro-channels. Much of the bed is left under-extracted while the channels are over-extracted.</p>
-          <p>By grinding <strong>significantly coarser (+3 to +5 clicks)</strong> and pulling at <strong>6 bars of pressure</strong> for 12–16 seconds at a 1:2.5 to 1:3 ratio, water flows uniformly through every single ground particle. The result is a shot with zero astringency, stunning fruit sweetness, and an extraordinary 22%–24% extraction yield.</p>
+        <div class="pt-4 mt-4 border-t border-slate-800 text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
+          <p>A common misconception is that a machine without pressure profiling is locked into heavy 1:2 Italian shots. In reality, <strong>pressure is only resistance against flow</strong>: when you grind significantly coarser on the G2-GBW (+1.0 to +1.8 above baseline), the pump cannot build full 9-bar resistance against the coarse puck, so effective puck pressure naturally drops into the sweet 4–6 bar band.</p>
+          <p>Lance Hedrick also highlights <em>poroelastic bed compaction</em> on 9-bar vibration-pump machines: coffee grounds swell and compress quickly under peak pressure. The fix on the E2-S is simple — grind slightly coarser than a profiled 6-bar turbo shot, stop strictly by scale weight at <strong>1:2.5–1:3.2</strong> in <strong>12–18s</strong>, and purge ~1.5g after shifting the G2-GBW dial.</p>
         </div>
       </details>
 
       <details class="ts-card p-4 sm:p-5 cursor-pointer">
-        <summary class="font-bold text-base sm:text-lg flex justify-between items-center text-amber-400 gap-2">
-          <span>Allongé & Sprover: Extending the Espresso Machine into Filter Territory</span>
-          <span class="arrow-down transition-transform duration-300 text-xs text-slate-400">▼</span>
+        <summary class="font-bold text-sm sm:text-base flex justify-between items-center text-amber-400 gap-2">
+          <span>58mm Bottom Paper Filters & Shallow-Puck Dosing on 54mm Flat Burrs</span>
+          <span class="arrow-down transition-transform duration-300 text-xs text-slate-400 shrink-0">▼</span>
         </summary>
-        <div class="pt-4 mt-4 border-t border-slate-800 text-slate-300 text-sm space-y-3 leading-relaxed">
-          <p><strong>The Allongé (1:4 to 1:5 ratio)</strong> was popularized in Montreal by Scott Rao. Grinding coarser than standard espresso allows a long shot volume (e.g. 70g–90g out from 18g) without astringency. It highlights sparkling acidity and nuanced aromatics in ultra-light specialty coffees.</p>
-          <p><strong>The Sprover (1:10 to 1:12 ratio)</strong> pushes this to the extreme: using an espresso machine to brew a full filter-strength beverage in 45–60 seconds. Because the grind is much coarser (fine filter territory) and flow is gentle (often with low pressure or paper filters placed above/below the puck), you get pour-over clarity married with rich espresso sweetness and delicate micro-crema.</p>
+        <div class="pt-4 mt-4 border-t border-slate-800 text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
+          <p>Because the Zuriga E2-S uses a commercial <strong>58mm portafilter</strong>, you can drop a wet 58mm paper filter (e.g. cut Aeropress/chemex or pre-cut 58mm filter) on the bottom of your basket before dosing from the G2-GBW.</p>
+          <p>Paper prevents fine particles from sealing basket holes, boosts flow uniformity by reducing local channeling, and lets you grind slightly finer or pull sweeter high-clarity Modern, Turbo, and Sprover shots with virtually zero astringency.</p>
+          <p>Combined with G2-GBW's <strong>0.1g accuracy</strong>, dropping from 18.0g to <strong>16.0–16.5g</strong> gives a shallower bed that extracts more evenly at fixed 93°C.</p>
+        </div>
+      </details>
+
+      <details class="ts-card p-4 sm:p-5 cursor-pointer">
+        <summary class="font-bold text-sm sm:text-base flex justify-between items-center text-amber-400 gap-2">
+          <span>What About Lance Hedrick's SOUP (&lt;1 Bar) Method?</span>
+          <span class="arrow-down transition-transform duration-300 text-xs text-slate-400 shrink-0">▼</span>
+        </summary>
+        <div class="pt-4 mt-4 border-t border-slate-800 text-slate-300 text-xs sm:text-sm space-y-3 leading-relaxed">
+          <p><strong>SOUP</strong> (<em>Spro, Only Unpressurized</em> — popularized in 2025–2026 on devices like the OXO Rapid Brewer or lever machines) brews concentrated coffee at <strong>&lt;1 bar</strong> with coarse, near-filter grinds and near-boiling water for ultra-clean sweetness.</p>
+          <p>Because the Zuriga E2-S uses a regulated vibration pump (no manual low-pressure plunge), true &lt;1 bar SOUP isn't its native lane. The closest E2-S equivalent is a <strong>Sprover (1:8–1:12) or Coarse Turbo (1:3)</strong> using a 15–16g dose, a <strong>58mm bottom paper filter</strong>, and the <strong>2s+5s manual bloom</strong>.</p>
         </div>
       </details>
     </section>
@@ -476,178 +632,407 @@
 
   <!-- Global Footer -->
   <footer class="ts-footer">
-    <p>&copy; <span id="ts-year"></span> threepscoot &bull; Built with modern zero-build web standards &bull; <a href="https://github.com/oscarsaleta/oscarsaleta.github.io" target="_blank">GitHub</a></p>
+    <p>&copy; <span id="ts-year"></span> threepscoot • Built with modern zero-build web standards • <a href="https://github.com/oscarsaleta/oscarsaleta.github.io" target="_blank">GitHub</a></p>
   </footer>
 
   <!-- Scripts -->
-  <script src="/assets/js/nav.js?v=2"></script>
-  <script src="/assets/js/cmdk.js?v=2"></script>
+  <script src="/assets/js/nav.js?v=3"></script>
+  <script src="/assets/js/cmdk.js?v=3"></script>
 
   <script>
     document.getElementById('ts-year').textContent = new Date().getFullYear();
 
-    // Recipe Database
+    // Persistence Keys
+    const KEY_BASELINE = 'threepscoot_zuriga_baseline';
+    const KEY_DOSE = 'threepscoot_zuriga_dose';
+    const KEY_LOGS = 'threepscoot_espresso_logs';
+
+    const DEFAULT_BASELINE = 2.2;
+    const DEFAULT_DOSE = 18.0;
+
+    function loadNum(key, fallback, min, max) {
+      try {
+        const v = parseFloat(localStorage.getItem(key));
+        if (!Number.isNaN(v) && v >= min && v <= max) return v;
+      } catch (e) {}
+      return fallback;
+    }
+
+    let baselineDial = loadNum(KEY_BASELINE, DEFAULT_BASELINE, 1.0, 6.0);
+    let currentDose = loadNum(KEY_DOSE, DEFAULT_DOSE, 14.0, 22.0);
+    let activeRecipeKey = 'modern';
+
+    // Modern-First Recipe Matrix (Offsets calibrated for Zuriga G2-GBW 1–10 stepless ramp dial)
     const recipes = {
-      ristretto: {
-        title: 'Ristretto Shot',
-        ratioMultiplier: 1.25,
-        ratioString: '1:1.25 (1:1 – 1:1.5)',
-        badge: 'Short & Syrupy',
-        timeString: '20 – 25 s',
-        pressure: '9 bar',
-        grindShiftText: '-1.5 Clicks Finer (vs. Standard)',
-        gaugePercent: '10%',
-        flavor: 'Heavy, syrupy mouthfeel, intense punch of caramelized sugars and chocolate, subdued acidity.',
-        notes: 'Grind slightly finer than standard to restrict flow and keep extraction concentrated.'
-      },
-      normale: {
-        title: 'Normale (Standard Espresso)',
-        ratioMultiplier: 2.0,
-        ratioString: '1:2.0 (1:2 – 1:2.5)',
-        badge: 'Standard Baseline',
-        timeString: '25 – 30 s',
-        pressure: '9 bar (or 6–9 bar)',
-        grindShiftText: '±0 Baseline (Dialed-In Standard)',
-        gaugePercent: '20%',
-        flavor: 'Harmonious balance of vibrant acidity, rich sweetness, and clean velvety crema.',
-        notes: 'Your reference benchmark. Always dial this in with your bean before experimenting with other recipes.'
-      },
-      lungo: {
-        title: 'Lungo Shot',
-        ratioMultiplier: 3.0,
-        ratioString: '1:3.0 (1:3 – 1:3.5)',
-        badge: 'Extended Extraction',
-        timeString: '30 – 35 s',
-        pressure: '9 bar',
-        grindShiftText: '+1.5 Clicks Coarser',
-        gaugePercent: '32%',
-        flavor: 'Higher extraction with lighter body; can introduce slight roasty bitterness on dark roasts.',
-        notes: 'Best suited for medium or light roasts to avoid pulling harsh tannins.'
+      modern: {
+        group: 'modern',
+        name: 'Modern Espresso',
+        short: '1:2.5–1:3.0 • High clarity daily',
+        badge: 'Modern Default',
+        ratioMin: 2.3,
+        ratioMax: 3.0,
+        ratioDefault: 2.5,
+        offsetMin: 0.2,
+        offsetMax: 0.5,
+        time: '22 – 28 s',
+        pressure: '~8–9 bar',
+        useBloom: false,
+        flavor: 'Juicy sweetness, lively fruit/floral acidity, silky texture without heavy roast bitterness.',
+        zurigaTip: 'Best all-around setting for light-to-medium specialty beans at fixed 93°C. If a dense washed bean still tastes sharp, nudge ratio to 1:2.8 before grinding finer.',
+        notes: 'Pushing slightly coarser and longer than classic 1:2 lifts extraction yield cleanly and highlights origin clarity on 54mm flat burrs.'
       },
       turbo: {
-        title: 'Turbo Shot ⚡',
-        ratioMultiplier: 2.7,
-        ratioString: '1:2.7 (1:2.5 – 1:3)',
-        badge: 'High-Flow / 6 Bar',
-        timeString: '12 – 16 s',
-        pressure: '6 bar',
-        grindShiftText: '+4 Clicks Coarser (Fast Flow)',
-        gaugePercent: '48%',
-        flavor: 'Vibrant fruit sweetness, crystalline clarity, silky body, zero astringency or channel bitterness.',
-        notes: 'Grind significantly coarser. The fast flow at 6 bars extracts evenly without micro-channeling.'
+        group: 'modern',
+        name: 'Turbo Shot ⚡',
+        short: '1:2.5–1:3.2 • 12–18s • Fast flow',
+        badge: '9-Bar Adapted',
+        ratioMin: 2.5,
+        ratioMax: 3.3,
+        ratioDefault: 3.0,
+        offsetMin: 1.0,
+        offsetMax: 1.8,
+        time: '12 – 18 s',
+        pressure: '~4–6 bar*',
+        useBloom: false,
+        flavor: 'Sparkling fruit clarity, vibrant sweetness, remarkably low astringency and super repeatable.',
+        zurigaTip: 'Purge ~1.5–2g after opening the G2-GBW dial this wide! Cut the shot strictly by scale weight — never let it run past target yield.',
+        notes: '*Because E2-S lacks a 6-bar OPV, grind slightly coarser than profiled turbo guides so the coarse bed naturally limits puck pressure and resists 9-bar compaction.'
+      },
+      blooming: {
+        group: 'modern',
+        name: 'Blooming Shot',
+        short: '2s wet + 5s soak • Dense light roasts',
+        badge: 'Zuriga 2s+5s Hack',
+        ratioMin: 2.5,
+        ratioMax: 3.2,
+        ratioDefault: 2.7,
+        offsetMin: -0.1,
+        offsetMax: 0.2,
+        time: '2s+5s+22s',
+        pressure: 'Pre-wet → 9 bar',
+        useBloom: true,
+        flavor: 'Expanded sweetness, rounder body, and smoother acidity on ultra-light Nordic or high-altitude washed coffees.',
+        zurigaTip: 'Use the official Zuriga pre-infusion routine: pump ON 1–2s to wet the puck → OFF → wait 5s → start full pull. Enable the timer Bloom Cue below!',
+        notes: 'Pre-wetting reduces CO2 resistance and swells the puck evenly, acting like a mini immersion phase at fixed 93°C to boost extraction without grinding finer.'
       },
       allonge: {
-        title: 'Allongé Shot',
-        ratioMultiplier: 4.5,
-        ratioString: '1:4.5 (1:4 – 1:5)',
-        badge: 'Modern Long Extraction',
-        timeString: '25 – 35 s',
-        pressure: '6 – 9 bar',
-        grindShiftText: '+5.5 Clicks Coarser',
-        gaugePercent: '62%',
-        flavor: 'Sparkling, expressive cup highlighting terroir, floral notes, and delicate acids in ultra-light roasts.',
-        notes: 'Popularized in Montreal by Scott Rao. Excellent alternative to filter for single origin naturals.'
+        group: 'modern',
+        name: 'Allongé',
+        short: '1:4.0–1:5.5 • Tea-like high EY',
+        badge: 'Long Modern Pull',
+        ratioMin: 4.0,
+        ratioMax: 5.5,
+        ratioDefault: 4.5,
+        offsetMin: 1.5,
+        offsetMax: 2.5,
+        time: '25 – 35 s',
+        pressure: '~5–7 bar*',
+        useBloom: false,
+        flavor: 'Aromatic, sparkling, filter-adjacent intensity highlighting delicate florals and bright single-origin terroir.',
+        zurigaTip: 'Zuriga E2-S thick-film heater excels here — zero temperature drop across long 80–90g pulls. Consider dropping GBW dose to 16.0–17.0g and adding a bottom paper filter.',
+        notes: 'Popularized by Scott Rao in Montreal. Long water volume washes solubles out cleanly at moderate puck resistance — great when a bean tastes closed at 1:2.5.'
       },
       sprover: {
-        title: 'Sprover (Spro-over) ☕',
-        ratioMultiplier: 11.0,
-        ratioString: '1:11 (1:10 – 1:12)',
-        badge: 'Espresso-Filter Hybrid',
-        timeString: '45 – 60 s',
-        pressure: '1 – 2 bar / Low Flow',
-        grindShiftText: '+10 Clicks Coarser (Fine Filter)',
-        gaugePercent: '92%',
-        flavor: 'Filter coffee drinkability with intense sweetness, delicate micro-crema, and zero bitterness.',
-        notes: 'Use coarse espresso/fine filter grind and low pressure or a puck screen to prevent high pressure channeling.'
+        group: 'modern',
+        name: 'Sprover',
+        short: '1:8–1:12 • Espresso-filter hybrid',
+        badge: 'Filter Hybrid',
+        ratioMin: 8.0,
+        ratioMax: 12.0,
+        ratioDefault: 10.0,
+        offsetMin: 3.5,
+        offsetMax: 5.0,
+        time: '40 – 60 s',
+        pressure: '~2–4 bar*',
+        useBloom: false,
+        flavor: 'Clean drinkable filter-strength cup with syrupy micro-crema and pronounced sweetness.',
+        zurigaTip: 'Use 15.0–16.0g dose, place a 58mm paper filter under the puck, purge 2g from the G2-GBW after jumping into the 6–7 dial range, and pour straight into a preheated mug.',
+        notes: 'Pushes espresso into gravity-filter strength. Paper filtration + coarse grind avoids choking and keeps harsh tannins out of the long extraction.'
+      },
+      normale: {
+        group: 'classic',
+        name: 'Normale (Reference)',
+        short: '1:2.0 • Classic baseline (±0.0)',
+        badge: 'Baseline Anchor',
+        ratioMin: 1.8,
+        ratioMax: 2.2,
+        ratioDefault: 2.0,
+        offsetMin: 0.0,
+        offsetMax: 0.0,
+        time: '25 – 30 s',
+        pressure: '9 bar',
+        useBloom: false,
+        flavor: 'Classic syrupy balance of caramelized sugars, chocolate body, and structured crema.',
+        zurigaTip: 'Your reference anchor on the G2-GBW (currently set above). Tune this shot first when opening a new bag, then shift relative to it for Modern/Turbo/Allongé.',
+        notes: 'Ideal for medium-to-dark roasts and milk drinks (cortado/cappuccino). Light roasts often taste richer at 1:2.5+ (Modern Espresso).'
+      },
+      ristretto: {
+        group: 'classic',
+        name: 'Ristretto',
+        short: '1:1.0–1:1.5 • Short & syrupy',
+        badge: 'Classic Short',
+        ratioMin: 1.0,
+        ratioMax: 1.5,
+        ratioDefault: 1.3,
+        offsetMin: -0.5,
+        offsetMax: -0.3,
+        time: '22 – 28 s',
+        pressure: '9 bar',
+        useBloom: false,
+        flavor: 'Thick, viscous punch with dark chocolate sweetness and muted acidity.',
+        zurigaTip: 'Always turn the G2-GBW finer while the motor is running! Ideal for medium-dark espresso blends and flat whites.',
+        notes: 'Lower total water cuts off late-extracting bitter compounds while leaving heavy oils and sugars intact.'
+      },
+      lungo: {
+        group: 'classic',
+        name: 'Classic Lungo',
+        short: '1:2.8–1:3.5 • Extended 9 bar',
+        badge: 'Classic Long',
+        ratioMin: 2.8,
+        ratioMax: 3.5,
+        ratioDefault: 3.0,
+        offsetMin: 0.3,
+        offsetMax: 0.6,
+        time: '30 – 35 s',
+        pressure: '9 bar',
+        useBloom: false,
+        flavor: 'Higher extraction with lighter body and traditional roasted aromatics.',
+        zurigaTip: 'Stop at 3× dose. If the finish dries out or tastes ashy, switch to Turbo (+1.0–1.8 coarser) for the same 1:3 ratio with far cleaner sweetness.',
+        notes: 'More aggressive than a Turbo shot because it stays finer at 9 bar for longer — best kept for medium roasts.'
       }
     };
 
-    let activeRecipeKey = 'normale';
-    let currentDose = 18.0;
+    // Build Recipe Tab Lists
+    function renderRecipeTabs() {
+      const modernList = document.getElementById('modern-recipe-list');
+      const classicList = document.getElementById('classic-recipe-list');
+      modernList.innerHTML = '';
+      classicList.innerHTML = '';
 
-    const recTitle = document.getElementById('rec-title');
-    const recRatioStr = document.getElementById('rec-ratio-str');
-    const recBadge = document.getElementById('rec-badge');
-    const recGrindShiftText = document.getElementById('rec-grind-shift-text');
-    const gaugePin = document.getElementById('gauge-pin');
-    const recDoseOut = document.getElementById('rec-dose-out');
-    const recYieldOut = document.getElementById('rec-yield-out');
-    const recTimeOut = document.getElementById('rec-time-out');
-    const recPressureOut = document.getElementById('rec-pressure-out');
-    const recFlavor = document.getElementById('rec-flavor');
-    const recNotes = document.getElementById('rec-notes');
-    const timerTargetPill = document.getElementById('timer-target-pill');
-    const doseDisplay = document.getElementById('dose-display');
+      Object.entries(recipes).forEach(([key, rec]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `recipe-tab-btn ${key === activeRecipeKey ? 'active' : ''}`;
+        btn.dataset.recipe = key;
+
+        const lo = clampDial(baselineDial + rec.offsetMin);
+        const hi = clampDial(baselineDial + rec.offsetMax);
+        const dialLabel = rec.offsetMin === 0 && rec.offsetMax === 0
+          ? `${lo.toFixed(1)}`
+          : `${lo.toFixed(1)}–${hi.toFixed(1)}`;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="font-bold text-white text-sm">${rec.name}</span>
+            <span class="text-[11px] font-mono text-amber-400 shrink-0">${dialLabel}</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${rec.short}</div>
+        `;
+
+        btn.addEventListener('click', () => {
+          activeRecipeKey = key;
+          ratioSlider.min = rec.ratioMin;
+          ratioSlider.max = rec.ratioMax;
+          ratioSlider.value = rec.ratioDefault;
+          bloomToggle.checked = !!rec.useBloom;
+          renderRecipeTabs();
+          updateRecipeDisplay();
+        });
+
+        if (rec.group === 'modern') {
+          modernList.appendChild(btn);
+        } else {
+          classicList.appendChild(btn);
+        }
+      });
+    }
+
+    function clampDial(val) {
+      return Math.max(1.0, Math.min(10.0, Math.round(val * 10) / 10));
+    }
+
+    function dialToPercent(val) {
+      return ((val - 1.0) / 9.0) * 100;
+    }
+
+    // DOM References
+    const baselineSlider = document.getElementById('baseline-slider');
+    const baselineInput = document.getElementById('baseline-input');
+    const baselineDisplay = document.getElementById('baseline-display');
     const doseSlider = document.getElementById('dose-slider');
+    const doseDisplay = document.getElementById('dose-display');
+    const ratioSlider = document.getElementById('recipe-ratio-slider');
+    const bloomToggle = document.getElementById('bloom-mode-toggle');
 
     function updateRecipeDisplay() {
       const rec = recipes[activeRecipeKey];
-      const yieldGrams = Math.round(currentDose * rec.ratioMultiplier);
+      const ratio = parseFloat(ratioSlider.value) || rec.ratioDefault;
+      const yieldG = Math.round(currentDose * ratio);
+      const lo = clampDial(baselineDial + rec.offsetMin);
+      const hi = clampDial(baselineDial + rec.offsetMax);
+      const mid = (lo + hi) / 2;
 
-      recTitle.textContent = rec.title;
-      recRatioStr.textContent = `Ratio: ${rec.ratioString} (${currentDose.toFixed(1)}g in → ${yieldGrams}g out)`;
-      recBadge.textContent = rec.badge;
-      recGrindShiftText.textContent = rec.grindShiftText;
-      gaugePin.style.left = rec.gaugePercent;
-      recDoseOut.textContent = `${currentDose.toFixed(1)} g`;
-      recYieldOut.textContent = `${yieldGrams} g`;
-      recTimeOut.textContent = rec.timeString;
-      recPressureOut.textContent = rec.pressure;
-      recFlavor.textContent = rec.flavor;
-      recNotes.textContent = rec.notes;
-      timerTargetPill.textContent = `Target: ${rec.timeString}`;
-      doseDisplay.textContent = `${currentDose.toFixed(1)}g`;
+      const offsetStr = (rec.offsetMin === 0 && rec.offsetMax === 0)
+        ? '±0.0 baseline'
+        : `${rec.offsetMin >= 0 ? '+' : ''}${rec.offsetMin.toFixed(1)} to ${rec.offsetMax >= 0 ? '+' : ''}${rec.offsetMax.toFixed(1)}`;
+
+      document.getElementById('rec-title').textContent = rec.name;
+      document.getElementById('rec-ratio-str').textContent = `Ratio: 1:${ratio.toFixed(1)} (${currentDose.toFixed(1)}g → ${yieldG}g)`;
+      document.getElementById('rec-badge').textContent = rec.badge;
+      document.getElementById('rec-dial-range').textContent = lo === hi
+        ? `${lo.toFixed(1)} (${offsetStr})`
+        : `${lo.toFixed(1)} – ${hi.toFixed(1)} (${offsetStr})`;
+
+      document.getElementById('recipe-ratio-val').textContent = ratio.toFixed(1);
+      document.getElementById('recipe-yield-inline').textContent = `${yieldG}g`;
+
+      document.getElementById('rec-dose-out').textContent = `${currentDose.toFixed(1)} g`;
+      document.getElementById('rec-yield-out').textContent = `${yieldG} g`;
+      document.getElementById('rec-time-out').textContent = rec.time;
+      document.getElementById('rec-pressure-out').textContent = rec.pressure;
+      document.getElementById('rec-flavor').textContent = rec.flavor;
+      document.getElementById('rec-zuriga-tip').textContent = rec.zurigaTip;
+      document.getElementById('rec-notes').textContent = rec.notes;
+      document.getElementById('timer-target-pill').textContent = `Target: ${rec.time}`;
+
+      // Gauge updates (1.0–10.0 scale)
+      const basePct = dialToPercent(baselineDial);
+      const loPct = dialToPercent(lo);
+      const hiPct = dialToPercent(hi);
+      const midPct = dialToPercent(mid);
+      document.getElementById('gauge-baseline-marker').style.left = `${basePct}%`;
+      document.getElementById('gauge-baseline-label').textContent = baselineDial.toFixed(1);
+      document.getElementById('gauge-range-band').style.left = `${loPct}%`;
+      document.getElementById('gauge-range-band').style.width = `${Math.max(1.5, hiPct - loPct)}%`;
+      document.getElementById('gauge-pin').style.left = `${midPct}%`;
     }
 
-    // Recipe Tab Click
-    document.querySelectorAll('.recipe-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.recipe-tab-btn').forEach(b => {
-          b.classList.remove('active', 'border-amber-500/50', 'bg-amber-500/10');
-        });
-        btn.classList.add('active');
-        activeRecipeKey = btn.dataset.recipe;
-        updateRecipeDisplay();
-      });
-    });
-
-    // Dose Toggles
-    document.querySelectorAll('.dose-btn, .dose-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.dose-btn, .dose-toggle').forEach(b => {
-          b.classList.remove('active', 'bg-amber-500/10', 'text-amber-300', 'border-amber-500/40', 'font-bold', 'bg-amber-500', 'text-slate-950', 'border-amber-500');
-          b.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
-        });
-        btn.classList.add('active', 'bg-amber-500/10', 'text-amber-300', 'border-amber-500/40', 'font-bold');
-        btn.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
-
-        currentDose = parseFloat(btn.dataset.dose);
-        doseSlider.value = currentDose;
-        updateRecipeDisplay();
-      });
-    });
-
-    doseSlider.addEventListener('input', (e) => {
-      currentDose = parseFloat(e.target.value);
-      document.querySelectorAll('.dose-btn, .dose-toggle').forEach(b => {
-        if (parseFloat(b.dataset.dose) === currentDose) {
-          b.classList.add('active', 'bg-amber-500/10', 'text-amber-300', 'border-amber-500/40', 'font-bold');
-          b.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
-        } else {
-          b.classList.remove('active', 'bg-amber-500/10', 'text-amber-300', 'border-amber-500/40', 'font-bold');
-          b.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
-        }
-      });
+    function syncBaselineUI(val) {
+      baselineDial = Math.max(1.0, Math.min(6.0, Math.round(val * 10) / 10));
+      baselineSlider.value = baselineDial.toFixed(1);
+      baselineInput.value = baselineDial.toFixed(1);
+      baselineDisplay.textContent = baselineDial.toFixed(1);
+      try { localStorage.setItem(KEY_BASELINE, baselineDial.toFixed(1)); } catch (e) {}
+      renderRecipeTabs();
       updateRecipeDisplay();
+    }
+
+    function syncDoseUI(val) {
+      currentDose = Math.max(14.0, Math.min(22.0, Math.round(val * 10) / 10));
+      doseSlider.value = currentDose.toFixed(1);
+      doseDisplay.textContent = `${currentDose.toFixed(1)} g`;
+      document.querySelectorAll('.dose-btn').forEach(btn => {
+        btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.dose) - currentDose) < 0.05);
+      });
+      try { localStorage.setItem(KEY_DOSE, currentDose.toFixed(1)); } catch (e) {}
+      updateRecipeDisplay();
+    }
+
+    baselineSlider.addEventListener('input', (e) => syncBaselineUI(parseFloat(e.target.value)));
+    baselineInput.addEventListener('change', (e) => syncBaselineUI(parseFloat(e.target.value) || DEFAULT_BASELINE));
+    doseSlider.addEventListener('input', (e) => syncDoseUI(parseFloat(e.target.value)));
+    ratioSlider.addEventListener('input', updateRecipeDisplay);
+
+    document.querySelectorAll('.dose-btn').forEach(btn => {
+      btn.addEventListener('click', () => syncDoseUI(parseFloat(btn.dataset.dose)));
     });
 
+    document.getElementById('reset-cal-btn').addEventListener('click', () => {
+      syncBaselineUI(DEFAULT_BASELINE);
+      syncDoseUI(DEFAULT_DOSE);
+    });
+
+    document.getElementById('prefill-log-btn').addEventListener('click', () => {
+      const rec = recipes[activeRecipeKey];
+      const ratio = parseFloat(ratioSlider.value);
+      const yieldG = Math.round(currentDose * ratio);
+      const lo = clampDial(baselineDial + rec.offsetMin);
+      const hi = clampDial(baselineDial + rec.offsetMax);
+      const mid = ((lo + hi) / 2).toFixed(1);
+      document.getElementById('log-recipe').value = rec.name.replace(' ⚡', '').replace(' (Reference)', '');
+      document.getElementById('log-grind').value = mid;
+      document.getElementById('log-inout').value = `${currentDose.toFixed(1)}g / ${yieldG}g`;
+      document.getElementById('log-bean').focus();
+    });
+
+    // Initial Calibration & Recipe Render
+    baselineSlider.value = baselineDial.toFixed(1);
+    baselineInput.value = baselineDial.toFixed(1);
+    baselineDisplay.textContent = baselineDial.toFixed(1);
+    doseSlider.value = currentDose.toFixed(1);
+    doseDisplay.textContent = `${currentDose.toFixed(1)} g`;
+    document.querySelectorAll('.dose-btn').forEach(btn => {
+      btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.dose) - currentDose) < 0.05);
+    });
+    ratioSlider.min = recipes[activeRecipeKey].ratioMin;
+    ratioSlider.max = recipes[activeRecipeKey].ratioMax;
+    ratioSlider.value = recipes[activeRecipeKey].ratioDefault;
+    renderRecipeTabs();
     updateRecipeDisplay();
 
-    // Shot Timer
+    // Sensory Troubleshooting (Zuriga E2-S + G2-GBW Only)
+    const espDiagnoses = {
+      sour: {
+        title: 'Under-Extracted at Fixed 93°C',
+        badge: 'Extend Ratio First',
+        desc: 'Dense light roasts need more extraction energy than a short 1:2 shot gives at 93°C. Organic acids dissolve first, leaving the cup sharp, salty, or hollow.',
+        fix1: 'Increase ratio +0.3 to +0.5 (e.g. 1:2.5 → 1:3.0) while keeping G2-GBW dial fixed.',
+        fix2: 'Try the Zuriga 2s+5s Manual Bloom, drop dose from 18.0g to 16.5g for a shallower puck, or jump straight to a Turbo Shot (+1.0–1.5 coarser, 1:3).'
+      },
+      astringent: {
+        title: 'Channeling & Tactile Dryness',
+        badge: 'Fix Flow Uniformity',
+        desc: 'At 9 bar, uneven puck density or overly fine grinds cause fines to choke basket holes and force high-velocity micro-channels — extracting dry, chalky polyphenols.',
+        fix1: 'Turn G2-GBW +0.2 to +0.4 coarser (or jump to Turbo) and do deeper bottom-up 0.35mm WDT.',
+        fix2: 'Drop a wet 58mm paper filter at the bottom of your basket to dramatically smooth out flow and eliminate drying astringency.'
+      },
+      bitter: {
+        title: 'Over-Extracted / Heavy Roast Finish',
+        badge: 'Shorten Ratio or Coarsen',
+        desc: 'Late-extracting bitter compounds or scorched roast notes are dominating — especially common on medium-dark beans pulled past 1:2.5 at 93°C.',
+        fix1: 'Cut shot earlier on the scale (e.g. 1:2.5 → 1:2.0 or 1:1.7 Ristretto) and nudge G2-GBW +0.1 to +0.2 coarser.',
+        fix2: 'Skip manual bloom on dark roasts — bloom boosts extraction yield which you want to lower here.'
+      },
+      gushing: {
+        title: 'Insufficient Puck Resistance',
+        badge: 'Grind Finer (Motor On)',
+        desc: 'On a Normale/Modern shot, running under 15s with pale immediate blonding means grounds are too coarse or stale, or the puck fractured instantly.',
+        fix1: 'Move G2-GBW -0.2 to -0.3 finer (with motor running!) and purge ~1.5g before pulling.',
+        fix2: 'Check puck prep & basket dryness; or intentionally commit to Turbo (stop strictly at 1:3 on the scale rather than cutting at 1:2).'
+      },
+      choked: {
+        title: 'Excessive Compaction / Fines Clog',
+        badge: 'Grind Coarser',
+        desc: 'Under fixed 9-bar pressure, an over-fine puck swells and seals shut (poroelastic collapse), leading to slow black drops and harsh bitterness.',
+        fix1: 'Open G2-GBW +0.3 to +0.5 coarser (and purge ~1.5g retained fines before re-pulling).',
+        fix2: 'Try reducing GBW dose by 0.5–1.0g or adding a 58mm bottom paper filter to prevent hole clogging.'
+      }
+    };
+
+    function showEspDiag(key) {
+      const d = espDiagnoses[key];
+      document.getElementById('esp-diag-title').textContent = d.title;
+      document.getElementById('esp-diag-badge').textContent = d.badge;
+      document.getElementById('esp-diag-desc').textContent = d.desc;
+      document.getElementById('esp-diag-fix1').textContent = d.fix1;
+      document.getElementById('esp-diag-fix2').textContent = d.fix2;
+    }
+
+    document.querySelectorAll('.sensory-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.sensory-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        showEspDiag(chip.dataset.espDiag);
+      });
+    });
+    showEspDiag('sour');
+
+    // Shot Timer with Optional Zuriga 2s + 5s Manual Bloom Cue
     let shotTimerInterval = null;
     let shotTenths = 0;
     const shotTimerDisplay = document.getElementById('shot-timer-display');
     const shotTimerStatus = document.getElementById('shot-timer-status');
+    const shotTimerSub = document.getElementById('shot-timer-sub');
     const shotTimerStart = document.getElementById('shot-timer-start');
     const shotTimerReset = document.getElementById('shot-timer-reset');
 
@@ -657,25 +1042,50 @@
         shotTimerInterval = null;
         shotTimerStart.textContent = 'Resume Timer';
         shotTimerStatus.textContent = 'Shot Stopped';
-        shotTimerStatus.style.color = '#38bdf8';
+        shotTimerStatus.style.color = 'var(--accent-brand)';
+        shotTimerSub.textContent = 'Swirl cup and evaluate as temperature drops slightly.';
       } else {
         shotTimerInterval = setInterval(() => {
           shotTenths++;
-          const sec = (shotTenths / 10).toFixed(1);
-          shotTimerDisplay.textContent = sec;
-          
-          if (sec < 5) {
-            shotTimerStatus.textContent = 'Pre-Infusion / Chamber Filling';
-            shotTimerStatus.style.color = '#fbbf24';
-          } else if (sec < 18) {
-            shotTimerStatus.textContent = 'Full Flow Rate Extraction';
-            shotTimerStatus.style.color = '#34d399';
-          } else if (sec < 32) {
-            shotTimerStatus.textContent = 'Final Blonding Phase';
-            shotTimerStatus.style.color = '#f59e0b';
+          const sec = shotTenths / 10;
+          shotTimerDisplay.textContent = sec.toFixed(1);
+
+          if (bloomToggle.checked) {
+            if (sec < 2.0) {
+              shotTimerStatus.textContent = 'Wet Puck (Pump ON)';
+              shotTimerStatus.style.color = 'var(--accent-coffee)';
+              shotTimerSub.textContent = 'Flip pump OFF at 2.0s!';
+            } else if (sec < 7.0) {
+              shotTimerStatus.textContent = 'Soak / Bloom (Pump OFF)';
+              shotTimerStatus.style.color = 'var(--accent-brand)';
+              shotTimerSub.textContent = `Restart full pull in ${(7.0 - sec).toFixed(1)}s…`;
+            } else if (sec < 25.0) {
+              shotTimerStatus.textContent = 'Full Extraction (9 bar)';
+              shotTimerStatus.style.color = 'var(--accent-running)';
+              shotTimerSub.textContent = 'Watch scale closely — stop at target yield.';
+            } else {
+              shotTimerStatus.textContent = 'Late Extraction / Finish';
+              shotTimerStatus.style.color = 'var(--accent-catalan)';
+              shotTimerSub.textContent = 'Stop by scale weight, not the clock.';
+            }
           } else {
-            shotTimerStatus.textContent = 'Extended Extraction Window';
-            shotTimerStatus.style.color = '#a78bfa';
+            if (sec < 5.0) {
+              shotTimerStatus.textContent = 'Headspace Fill / First Drops';
+              shotTimerStatus.style.color = 'var(--accent-coffee)';
+              shotTimerSub.textContent = 'Watch bottomless portafilter for even saturation.';
+            } else if (sec < 18.0) {
+              shotTimerStatus.textContent = 'Peak Flow Window';
+              shotTimerStatus.style.color = 'var(--accent-running)';
+              shotTimerSub.textContent = 'Turbo shots finish inside 12–18s — check scale!';
+            } else if (sec < 32.0) {
+              shotTimerStatus.textContent = 'Modern / Normale Finish';
+              shotTimerStatus.style.color = 'var(--accent-coffee)';
+              shotTimerSub.textContent = 'Cut pump when scale approaches target yield.';
+            } else {
+              shotTimerStatus.textContent = 'Extended / Allongé / Sprover';
+              shotTimerStatus.style.color = 'var(--accent-catalan)';
+              shotTimerSub.textContent = 'Let long ratio wash clean into cup.';
+            }
           }
         }, 100);
         shotTimerStart.textContent = 'Stop Shot';
@@ -688,48 +1098,50 @@
       shotTenths = 0;
       shotTimerDisplay.textContent = '00.0';
       shotTimerStatus.textContent = 'Ready to Pull';
-      shotTimerStatus.style.color = '#f59e0b';
+      shotTimerStatus.style.color = 'var(--accent-coffee)';
+      shotTimerSub.textContent = 'Start at pump activation; stop scale at target yield.';
       shotTimerStart.textContent = 'Start Shot Timer';
     });
 
-    // Espresso Dial-in LocalStorage Log
-    const ESPRESSO_STORAGE_KEY = 'threepscoot_espresso_logs';
+    // LocalStorage Dial-In Log (backwards-compatible with older entries)
     let espressoLogs = [];
     try {
-      espressoLogs = JSON.parse(localStorage.getItem(ESPRESSO_STORAGE_KEY)) || [];
+      espressoLogs = JSON.parse(localStorage.getItem(KEY_LOGS)) || [];
     } catch (e) { espressoLogs = []; }
 
     function renderEspressoLogs() {
       const list = document.getElementById('espresso-logs-list');
       list.innerHTML = '';
       if (espressoLogs.length === 0) {
-        list.innerHTML = '<div class="text-[11px] text-slate-500 py-3 text-center">No espresso extractions logged yet. Save your first shot above!</div>';
+        list.innerHTML = '<div class="text-[11px] text-slate-500 py-3 text-center">No Zuriga shots logged yet. Save your first pull above!</div>';
         return;
       }
 
       espressoLogs.slice().reverse().forEach((item, idx) => {
         const actualIdx = espressoLogs.length - 1 - idx;
         const el = document.createElement('div');
-        el.className = 'p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 flex items-center justify-between text-xs';
+        el.className = 'p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 flex items-center justify-between gap-2 text-xs';
+        const recipeTag = item.recipe ? `<span class="text-[10px] font-mono text-sky-400">• ${item.recipe}</span>` : '';
         el.innerHTML = `
-          <div>
-            <div class="font-bold text-white">${item.bean || 'Specialty Espresso'} &bull; <span class="text-amber-400 font-mono">${item.grind}</span></div>
-            <div class="text-slate-400 mt-0.5">${item.inout} &bull; ${item.time} &bull; <span class="text-emerald-400 font-semibold">${item.result}</span></div>
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${item.bean || 'Specialty Espresso'} <span class="text-amber-400 font-mono">@ ${item.grind}</span> ${recipeTag}</div>
+            <div class="text-slate-400 mt-0.5 text-[11px]">${item.inout} • ${item.time} • <span class="text-emerald-400 font-semibold">${item.result}</span></div>
           </div>
-          <button class="text-slate-500 hover:text-red-400 p-1" onclick="deleteEspressoLog(${actualIdx})">&times;</button>
+          <button type="button" class="text-slate-500 hover:text-rose-400 p-1 shrink-0" aria-label="Delete log" onclick="deleteEspressoLog(${actualIdx})">×</button>
         `;
         list.appendChild(el);
       });
     }
 
-    window.deleteEspressoLog = function(index) {
+    window.deleteEspressoLog = function (index) {
       espressoLogs.splice(index, 1);
-      localStorage.setItem(ESPRESSO_STORAGE_KEY, JSON.stringify(espressoLogs));
+      localStorage.setItem(KEY_LOGS, JSON.stringify(espressoLogs));
       renderEspressoLogs();
     };
 
     document.getElementById('save-espresso-log').addEventListener('click', () => {
       const bean = document.getElementById('log-bean').value.trim();
+      const recipe = document.getElementById('log-recipe').value;
       const grind = document.getElementById('log-grind').value.trim();
       const inout = document.getElementById('log-inout').value.trim();
       const time = document.getElementById('log-time').value.trim();
@@ -737,15 +1149,16 @@
       if (!bean && !grind && !inout) return;
 
       espressoLogs.push({
-        bean: bean || 'Ethiopian Natural',
-        grind: grind || '14.5 clicks',
-        inout: inout || '18g in / 36g out',
-        time: time || '27s',
-        result: result,
+        bean: bean || 'Single Origin Light',
+        recipe,
+        grind: grind || baselineDial.toFixed(1),
+        inout: inout || `${currentDose.toFixed(1)}g / ${Math.round(currentDose * 2.5)}g`,
+        time: time || '24s',
+        result,
         date: new Date().toLocaleDateString()
       });
 
-      localStorage.setItem(ESPRESSO_STORAGE_KEY, JSON.stringify(espressoLogs));
+      localStorage.setItem(KEY_LOGS, JSON.stringify(espressoLogs));
       document.getElementById('log-bean').value = '';
       document.getElementById('log-grind').value = '';
       document.getElementById('log-inout').value = '';
@@ -753,11 +1166,19 @@
       renderEspressoLogs();
     });
 
+    document.getElementById('clear-espresso-btn').addEventListener('click', () => {
+      if (confirm('Clear all saved espresso logs?')) {
+        espressoLogs = [];
+        localStorage.removeItem(KEY_LOGS);
+        renderEspressoLogs();
+      }
+    });
+
     document.getElementById('export-espresso-btn').addEventListener('click', () => {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(espressoLogs, null, 2));
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(espressoLogs, null, 2));
       const a = document.createElement('a');
-      a.setAttribute("href", dataStr);
-      a.setAttribute("download", `threepscoot_espresso_logs_${new Date().toISOString().slice(0,10)}.json`);
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', `threepscoot_zuriga_espresso_logs_${new Date().toISOString().slice(0, 10)}.json`);
       document.body.appendChild(a);
       a.click();
       a.remove();

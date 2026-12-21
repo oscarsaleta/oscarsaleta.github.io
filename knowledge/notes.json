@@ -1,14 +1,25 @@
 [
   {
     "id": "espresso-dialing-and-recipes",
-    "title": "Espresso Dial-In Fundamentals & Modern Recipes",
+    "title": "Modern Espresso on Zuriga E2-S & G2-GBW",
     "category": "Coffee",
     "badgeClass": "ts-badge-coffee",
-    "tags": ["espresso", "dial-in", "turbo-shot", "allonge", "sprover", "wdt", "recipes"],
-    "summary": "Lance Hedrick espresso dialing methodology: the 4 foundation constants, puck prep fluid dynamics, and modern high-ratio extractions relative to baseline grind.",
+    "tags": ["espresso", "zuriga", "modern-espresso", "turbo-shot", "allonge", "sprover"],
+    "summary": "Fixed 93°C / 9-bar extraction mechanics, 2s+5s manual pre-infusion, and G2-GBW 1–10 dial recipes anchored at baseline 2.2.",
     "readTime": "5 min read",
-    "date": "2026-09",
+    "date": "2026-12",
     "file": "content/espresso-dialing-and-recipes.md"
+  },
+  {
+    "id": "chess-opening-principles",
+    "title": "Chess Opening Principles & Repertoire Map",
+    "category": "Chess",
+    "badgeClass": "ts-badge-chess",
+    "tags": ["chess", "london-system", "e4", "caro-kann", "slav", "c6"],
+    "summary": "Quick-reference sheet for the London System pyramid, 5 golden rules for 1. e4, and the unified ...c6 Black repertoire.",
+    "readTime": "5 min read",
+    "date": "2026-12",
+    "file": "content/chess-opening-principles.md"
   },
   {
     "id": "ultra-training-protocols",
@@ -23,13 +34,13 @@
   },
   {
     "id": "coffee-extraction-fundamentals",
-    "title": "Coffee Extraction & Dial-in Fundamentals",
+    "title": "Coffee Extraction & Ratio Pour-Over Recipes",
     "category": "Coffee",
     "badgeClass": "ts-badge-coffee",
-    "tags": ["coffee", "pourover", "tds", "extraction", "v60", "grind"],
-    "summary": "Technical breakdown of Total Dissolved Solids (TDS), Extraction Yield (EY), agitation dynamics, and brew parameter troubleshooting heuristics.",
-    "readTime": "4 min read",
-    "date": "2026-09",
+    "tags": ["coffee", "pourover", "one-and-done", "two-and-through", "kasuya-10-pour", "v60"],
+    "summary": "Extraction yield dynamics, sensory troubleshooting, and ratio breakdowns for One-and-Done, Two-and-Through, and Tetsu Kasuya 10-Pour.",
+    "readTime": "5 min read",
+    "date": "2026-12",
     "file": "content/coffee-extraction-fundamentals.md"
   },
   {
