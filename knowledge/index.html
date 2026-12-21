@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Knowledge Base & Second Brain | threepscoot</title>
   
+  <!-- Theme Engine (sync, zero-FOUC) -->
+  <script src="/assets/js/theme.js?v=3"></script>
+
   <!-- Shared Design System -->
-  <link rel="stylesheet" href="/assets/css/main.css?v=2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3">
   
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +18,7 @@
   
   <!-- Markdown Renderer (Marked) & Syntax Highlighter (Highlight.js) -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
+  <link id="hljs-theme-link" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
   <style>
@@ -99,7 +102,7 @@
     }
 
     .kb-tab {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-chip);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       padding: 0.4rem 0.85rem;
@@ -112,7 +115,7 @@
     }
 
     .kb-tab:hover, .kb-tab.active {
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--bg-chip-hover);
       color: var(--text-primary);
       border-color: var(--border-hover);
     }
@@ -126,6 +129,11 @@
       border-color: var(--accent-coffee);
       color: var(--accent-coffee);
       background: var(--accent-coffee-surface);
+    }
+    .kb-tab.active[data-cat="Chess"] {
+      border-color: var(--accent-chess);
+      color: var(--accent-chess);
+      background: var(--accent-chess-surface);
     }
     .kb-tab.active[data-cat="Catalan"] {
       border-color: var(--accent-catalan);
@@ -171,7 +179,7 @@
     }
 
     .kb-note-card:hover .kb-note-title {
-      color: #38bdf8;
+      color: var(--accent-brand);
     }
 
     .kb-note-summary {
@@ -193,7 +201,7 @@
       font-size: 0.72rem;
       font-family: var(--font-mono);
       padding: 0.2rem 0.5rem;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-chip);
       color: var(--text-muted);
       border-radius: 4px;
       border: 1px solid var(--border-subtle);
@@ -247,10 +255,20 @@
       padding: 2.5rem;
       line-height: 1.7;
       color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    @media (max-width: 640px) {
+      .kb-markdown-content {
+        padding: 1.25rem 1rem;
+      }
+      .kb-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .kb-markdown-content h1 {
-      font-size: 2.25rem;
+      font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 1rem;
@@ -258,32 +276,32 @@
     }
 
     .kb-markdown-content h2 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       margin-top: 2rem;
       margin-bottom: 0.75rem;
-      color: #e2e8f0;
+      color: var(--text-highlight);
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 0.5rem;
     }
 
     .kb-markdown-content h3 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 600;
       margin-top: 1.5rem;
       margin-bottom: 0.5rem;
-      color: #cbd5e1;
+      color: var(--text-primary);
     }
 
     .kb-markdown-content p {
       margin-bottom: 1.25rem;
-      color: #cbd5e1;
+      color: var(--text-secondary);
     }
 
     .kb-markdown-content ul, .kb-markdown-content ol {
       margin-bottom: 1.25rem;
       padding-left: 1.5rem;
-      color: #cbd5e1;
+      color: var(--text-secondary);
     }
 
     .kb-markdown-content li {
@@ -294,27 +312,30 @@
       width: 100%;
       border-collapse: collapse;
       margin: 1.5rem 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: var(--bg-inset);
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border-subtle);
+      display: block;
+      overflow-x: auto;
     }
 
     .kb-markdown-content th, .kb-markdown-content td {
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 0.9rem;
       text-align: left;
       border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     .kb-markdown-content th {
-      background: rgba(30, 41, 59, 0.8);
+      background: var(--bg-inset-deep);
       font-weight: 600;
       color: var(--text-primary);
       font-size: 0.875rem;
     }
 
     .kb-markdown-content pre {
-      background: #0d1117;
+      background: var(--bg-inset-deep);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 1.25rem;
@@ -323,33 +344,41 @@
       position: relative;
     }
 
+    [data-theme="dark"] .kb-markdown-content pre {
+      background: #0d1117;
+    }
+
+    [data-theme="light"] .kb-markdown-content pre {
+      background: #f6f8fa;
+    }
+
     .kb-markdown-content code {
       font-family: var(--font-mono);
       font-size: 0.9rem;
     }
 
     .kb-markdown-content :not(pre) > code {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-chip-hover);
       padding: 0.2rem 0.4rem;
       border-radius: 4px;
       font-size: 0.85em;
-      color: #38bdf8;
+      color: var(--accent-brand);
     }
 
     .kb-markdown-content blockquote {
-      border-left: 3px solid #38bdf8;
-      background: rgba(56, 189, 248, 0.05);
+      border-left: 3px solid var(--accent-brand);
+      background: var(--accent-kb-surface);
       padding: 0.75rem 1.25rem;
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       margin: 1.5rem 0;
-      color: #94a3b8;
+      color: var(--text-secondary);
     }
 
     .kb-copy-btn {
       position: absolute;
       top: 0.6rem;
       right: 0.6rem;
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--bg-chip-hover);
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
       color: var(--text-muted);
@@ -361,7 +390,7 @@
 
     .kb-copy-btn:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.2);
+      background: var(--bg-elevated);
     }
   </style>
 </head>
@@ -392,6 +421,7 @@
             <button class="kb-tab active" data-cat="All">All Topics</button>
             <button class="kb-tab" data-cat="Running">🏃 Running</button>
             <button class="kb-tab" data-cat="Coffee">☕ Coffee</button>
+            <button class="kb-tab" data-cat="Chess">♟️ Chess</button>
             <button class="kb-tab" data-cat="Catalan">📚 Catalan</button>
             <button class="kb-tab" data-cat="Tech">💻 Tech</button>
           </div>
@@ -428,11 +458,24 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="/assets/js/nav.js?v=2"></script>
-  <script src="/assets/js/cmdk.js?v=2"></script>
-  
+  <script src="/assets/js/nav.js?v=3"></script>
+  <script src="/assets/js/cmdk.js?v=3"></script>
+
   <script>
     document.getElementById('ts-year').textContent = new Date().getFullYear();
+
+    // Sync Highlight.js theme with active Light/Dark theme
+    function syncHljsTheme() {
+      const link = document.getElementById('hljs-theme-link');
+      if (!link) return;
+      const resolved = document.documentElement.dataset.theme || 'dark';
+      const targetHref = resolved === 'light'
+        ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css'
+        : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css';
+      if (link.href !== targetHref) link.href = targetHref;
+    }
+    syncHljsTheme();
+    window.addEventListener('ts-theme-change', syncHljsTheme);
 
     let allNotes = [];
     let currentCategory = 'All';
@@ -449,6 +492,28 @@
         // Fallback embedded notes if file access is local file:// protocol
         allNotes = [
           {
+            "id": "espresso-dialing-and-recipes",
+            "title": "Modern Espresso on Zuriga E2-S & G2-GBW",
+            "category": "Coffee",
+            "badgeClass": "ts-badge-coffee",
+            "tags": ["espresso", "zuriga", "modern-espresso", "turbo-shot", "allonge"],
+            "summary": "Fixed 93°C / 9-bar extraction mechanics, 2s+5s manual pre-infusion, and G2-GBW 1–10 dial recipes anchored at baseline 2.2.",
+            "readTime": "5 min read",
+            "date": "2026-12",
+            "file": "content/espresso-dialing-and-recipes.md"
+          },
+          {
+            "id": "chess-opening-principles",
+            "title": "Chess Opening Principles & Repertoire Map",
+            "category": "Chess",
+            "badgeClass": "ts-badge-chess",
+            "tags": ["chess", "london-system", "e4", "caro-kann", "slav", "c6"],
+            "summary": "Quick-reference sheet for the London System pyramid, 5 golden rules for 1. e4, and the unified ...c6 Black repertoire.",
+            "readTime": "5 min read",
+            "date": "2026-12",
+            "file": "content/chess-opening-principles.md"
+          },
+          {
             "id": "ultra-training-protocols",
             "title": "Ultra Marathon Fueling & Gut Training Protocols",
             "category": "Running",
@@ -461,13 +526,13 @@
           },
           {
             "id": "coffee-extraction-fundamentals",
-            "title": "Coffee Extraction & Dial-in Fundamentals",
+            "title": "Coffee Extraction & Ratio Pour-Over Recipes",
             "category": "Coffee",
             "badgeClass": "ts-badge-coffee",
-            "tags": ["coffee", "pourover", "tds", "extraction", "v60", "grind"],
-            "summary": "Technical breakdown of Total Dissolved Solids (TDS), Extraction Yield (EY), agitation dynamics, and brew parameter troubleshooting heuristics.",
-            "readTime": "4 min read",
-            "date": "2026-09",
+            "tags": ["coffee", "pourover", "one-and-done", "two-and-through", "kasuya-10-pour"],
+            "summary": "Extraction yield dynamics, sensory troubleshooting, and ratio breakdowns for One-and-Done, Two-and-Through, and Tetsu Kasuya 10-Pour.",
+            "readTime": "5 min read",
+            "date": "2026-12",
             "file": "content/coffee-extraction-fundamentals.md"
           },
           {
@@ -550,6 +615,7 @@
       switch (category) {
         case 'Running': return 'running-card';
         case 'Coffee': return 'coffee-card';
+        case 'Chess': return 'chess-card';
         case 'Catalan': return 'catalan-card';
         default: return 'kb-card';
       }

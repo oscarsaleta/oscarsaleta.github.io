@@ -1,72 +1,46 @@
-# Espresso Dial-In Fundamentals & Modern Recipes (Lance Hedrick Method)
+# Modern Espresso on Zuriga E2-S & G2-GBW
 
-A comprehensive guide to espresso extraction mechanics, puck preparation fluid dynamics, and modern high-ratio extractions based on Lance Hedrick's masterclasses.
-
----
-
-## 1. The Core Physics of Espresso
-
-Unlike pour-over (which relies on gravity and hydrostatic head to draw water through a relatively coarse bed), espresso utilizes **6 to 9 bars of mechanical pump pressure** to force heated water through a tightly packed, ultra-fine coffee cake (puck).
-
-This force creates three distinct phenomena:
-- **Rapid Solubility Extraction**: Volatile aromatics, fruit acids, and caramelized sugars dissolve within seconds.
-- **Lipid Emulsion**: Pressure forces insoluble coffee oils and colloidal solids into a suspension, creating the characteristic thick mouthfeel.
-- **Crema Formation**: Trapped carbon dioxide gas is emulsified with oils and melanoidins into micro-bubbles.
+A practical, physics-grounded guide to pulling modern high-clarity espresso (Lance Hedrick 2024–2026 principles) on a **fixed 93°C / 9-bar Zuriga E2-S** paired with a **Zuriga G2-GBW** (`54mm` flat steel burrs, `0.1g` grind-by-weight, stepless `1–10` internal ramp dial).
 
 ---
 
-## 2. The Dial-In Hierarchy (The 4 Constants)
+## 1. Hardware Constraints & Strengths
 
-To successfully dial in without chasing your tail, follow Lance Hedrick's variable isolation rule:
-
-1. **Dose In (Fixed Constant)**:
-   - Match your dose to your basket's volumetric capacity (e.g. **18.0g** for a standard 58mm double basket).
-   - *Rule:* Never adjust dose up or down while dialing in. Keep it locked.
-2. **Yield Out (Fixed Constant)**:
-   - Choose a target ratio multiplier. For standard espresso, use **1:2** (18.0g in → 36.0g out).
-   - *Rule:* Always manually stop your machine's pump when the scale reads your target yield.
-3. **Target Time Window (Diagnostic Output)**:
-   - Aim for **25 to 30 seconds** as your baseline reference window.
-   - *Rule:* Time is your flow resistance speedometer.
-4. **Grind Size (The Only Dial-In Lever)**:
-   - **Running under 20s (Fast/Gushing):** Flow resistance is too low. The shot tastes sour, salty, thin, and watery. **→ Grind finer.**
-   - **Running over 35s (Choked/Dripping):** Flow resistance is too high. The shot tastes bitter, ashy, and leaves a dry finish. **→ Grind coarser.**
+| Component | Key Specifications | Practical Implications |
+|---|---|---|
+| **Zuriga E2-S** | Fixed `93°C` Z2 thick-film heater (`>10×/s` regulation), heated `58mm` group, fixed `9 bar` regulated pump ceiling, no native pre-infusion valve | Zero temperature drop across long pulls (`Allongé` / `Sprover`). Use the official **manual bloom workaround**: pump ON `1–2s` → OFF → wait `5s` → pull. |
+| **Zuriga G2-GBW** | `54mm` flat hardened steel burrs (`1,200 RPM`), `0.1g` GBW dosing, stepless `1–10` ramp dial, `~1.5g` total retention (`~1.2g` temp) | Baseline anchored at **`2.2`** (`18.0g`). Purge `1.5–2g` when jumping between Normale and Turbo/Allongé. Always adjust finer while motor runs. |
 
 ---
 
-## 3. Puck Preparation & Eliminating Channelling
+## 2. Your 4 Active Modern Espresso Levers
 
-At 9 bars of pressure (~130 PSI), pressurized water aggressively hunts for microscopic paths of least resistance. Any density imperfection becomes a high-velocity erosion channel.
+Since temperature (`93°C`) and maximum pump pressure (`9 bar`) are fixed, modern dial-in relies on four levers:
 
-### The WDT (Weiss Distribution Technique) Protocol
-- Use ultra-fine acupuncture needles (**0.3mm to 0.4mm** diameter). Thicker needles push grounds around and create channels rather than declumping.
-- Deep stirring: Submerge needles to the basket floor, moving in small concentric circles to break electrostatic clumps and homogenize bed density from bottom to top.
-
-### Level Tamping Mechanics
-- **You cannot "over-tamp" coffee.** Once grounds reach complete mechanical compression, applying extra force does nothing to flow rate.
-- **Tamp perfectly perpendicular.** A slanted tamp creates a thinner edge where water channels violently, causing simultaneous sour under-extraction and bitter over-extraction.
+1. **G2-GBW Grind Dial**: Pressure equals flow × resistance. Grinding coarser drops *effective puck pressure* into the sweet `4–6 bar` range naturally.
+2. **Ratio / Yield (Stop by Scale)**: Extending ratio to `1:2.5–1:4.5` unlocks full sweetness on dense light roasts at `93°C` without needing a `96°C` PID.
+3. **0.1g GBW Dose**: Dropping from `18.0g` to `16.0–16.5g` creates a shallower, lower-resistance puck that extracts more evenly on `54mm` flats.
+4. **Puck Prep & Modifiers**: Deep `0.35mm` WDT, flat level tamp, Zuriga `2s + 5s` manual bloom, and optional **58mm bottom paper filter** to prevent fines clogging.
 
 ---
 
-## 4. Modern Espresso Recipe Matrix (Relative Grind Shifts)
+## 3. Modern Espresso Recipe Matrix (Anchored at Baseline `2.2`)
 
-Espresso is not limited to the traditional 1:2 shot. By adjusting ratio, pressure, and **grind size relative to your dialed-in standard espresso**, you unlock completely different flavor profiles:
-
-| Shot Style | Ratio Range | 18g Dose Yield | Target Time | Relative Grind Shift | Pressure Profile | Flavor Profile Focus |
+| Style | Ratio Range | Default Yield (`18g`) | Time Output | G2-GBW Offset | Est. Dial (`2.2` Base) | Eff. Pressure |
 |---|---|---|---|---|---|---|
-| **Ristretto** | 1:1 – 1:1.5 | 18g → 18g–27g | 20–25s | **-1.5 Clicks Finer** | 9 bar | Intense syrupy punch, low extraction, high sweetness |
-| **Normale** | 1:2 – 1:2.5 | 18g → 36g–45g | 25–30s | **±0 Baseline** | 9 bar (or 6–9 bar) | Classical balance of acidity, sweetness, and crema |
-| **Lungo** | 1:3 – 1:3.5 | 18g → 54g–60g | 30–35s | **+1.5 Clicks Coarser** | 9 bar | Higher extraction, lighter body, slight roast notes |
-| **Turbo Shot** | 1:2.5 – 1:3 | 16g → 42g–48g | **12–16s** | **+4 Clicks Coarser** | **6 bar (Fast flow)** | Maximum sweetness & clarity, zero astringency |
-| **Allongé** | 1:4 – 1:5 | 18g → 72g–90g | 25–35s | **+5.5 Clicks Coarser** | 6–9 bar | Sparkling acidity, terroir clarity in light roasts |
-| **Sprover** | 1:10 – 1:12 | 16g → 160g–192g | 45–60s | **+10 Clicks (Fine Filter)** | **1–2 bar / Low flow** | Filter coffee drinkability with micro-crema sweetness |
+| **Modern Espresso** | `1:2.3 – 1:3.0` | `45g` (`1:2.5`) | `22–28s` | `+0.2 to +0.5` | **`2.4 – 2.7`** | `~8–9 bar` |
+| **Turbo Shot (9-bar)** | `1:2.5 – 1:3.3` | `54g` (`1:3.0`) | **`12–18s`** | `+1.0 to +1.8` | **`3.2 – 4.0`** | `~4–6 bar*` |
+| **Blooming (`2s+5s`)** | `1:2.5 – 1:3.2` | `49g` (`1:2.7`) | `2s+5s+22s` | `-0.1 to +0.2` | **`2.1 – 2.4`** | `Pre-wet → 9 bar` |
+| **Allongé** | `1:4.0 – 1:5.5` | `81g` (`1:4.5`) | `25–35s` | `+1.5 to +2.5` | **`3.7 – 4.7`** | `~5–7 bar*` |
+| **Sprover** | `1:8.0 – 1:12.0` | `150–180g` (`15–16g` dose) | `40–60s` | `+3.5 to +5.0` | **`5.7 – 7.2`** | `~2–4 bar*` |
+| *Normale (Ref)* | `1:1.8 – 1:2.2` | `36g` (`1:2.0`) | `25–30s` | `±0.0` | **`2.2`** | `9 bar` |
+| *Ristretto (Ref)* | `1:1.0 – 1:1.5` | `23g` (`1:1.3`) | `22–28s` | `-0.5 to -0.3` | **`1.7 – 1.9`** | `9 bar` |
+| *Classic Lungo (Ref)* | `1:2.8 – 1:3.5` | `54g` (`1:3.0`) | `30–35s` | `+0.3 to +0.6` | **`2.5 – 2.8`** | `9 bar` |
 
 ---
 
-## 5. Why the Turbo Shot Works (The Cameron / Hendon Physics Model)
+## 4. Turbo Shots & SOUP on a Fixed 9-Bar Machine
 
-Traditional espresso theory assumed that grinding finer always produced higher extraction yield. However, mathematical fluid dynamics modeling proved that beyond a critical grind threshold, **micro-fissures and local clumping choke the bed**.
-
-- Grinding **coarser (+3 to +5 clicks)** prevents fines clogging.
-- Dropping pump pressure to **6 bars** prevents puck compaction.
-- Fast laminar flow (12–16s) washes across every coffee particle uniformly, achieving a remarkable **22%–24% extraction yield** with vibrant clarity and zero astringent drying.
+- **Poroelastic Bed Compaction**: Under `9 bar`, fine beds compress quickly. On the Zuriga E2-S, grind slightly coarser than a profiled `6-bar` turbo guide and cut the shot strictly by scale weight.
+- **58mm Bottom Paper Filter**: Placing a wet `58mm` paper disc under the puck prevents fines from choking basket holes and sharply lowers astringency.
+- **SOUP (`<1 bar`) Note**: True unpressurized SOUP (e.g., OXO Rapid Brewer, lever machines) requires `<1 bar`. On the E2-S, **Sprover (`1:8–1:12`) or Coarse Turbo (`1:3`)** paired with a bottom paper filter and `2s + 5s` manual bloom gets closest in clarity and sweetness.

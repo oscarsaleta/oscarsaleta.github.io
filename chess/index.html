@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Opening Studio: London, 1. e4 & Caro-Kann / c6 | threepscoot</title>
+
+  <!-- Theme Engine (sync, zero-FOUC) -->
+  <script src="/assets/js/theme.js?v=3"></script>
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="/assets/css/main.css?v=3">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    .chess-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .chess-container {
+        padding: 1.25rem 0.75rem 4rem;
+      }
+    }
+
+    /* Track Tabs */
+    .track-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .track-tab:hover {
+      background: var(--bg-chip-hover);
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .track-tab.active {
+      background: var(--accent-chess-surface);
+      color: var(--accent-chess);
+      border-color: var(--accent-chess);
+      box-shadow: 0 0 18px var(--accent-chess-glow);
+    }
+
+    /* Interactive Chessboard */
+    :root, [data-theme="dark"] {
+      --sq-light: #e2e8f0;
+      --sq-dark: #475569;
+      --sq-last-light: rgba(245, 158, 11, 0.48);
+      --sq-last-dark: rgba(245, 158, 11, 0.42);
+      --coord-on-light: #334155;
+      --coord-on-dark: #cbd5e1;
+    }
+
+    [data-theme="light"] {
+      --sq-light: #f0d9b5;
+      --sq-dark: #b58863;
+      --sq-last-light: rgba(245, 158, 11, 0.55);
+      --sq-last-dark: rgba(245, 158, 11, 0.48);
+      --coord-on-light: #8c6239;
+      --coord-on-dark: #f0d9b5;
+    }
+
+    .ts-board-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--border-hover);
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.4);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .ts-board-shake {
+      animation: boardShake 280ms ease-in-out;
+    }
+
+    @keyframes boardShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .ts-board-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 100%;
+      height: 100%;
+    }
+
+    .ts-board-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .ts-sq {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ts-sq-light { background-color: var(--sq-light); }
+    .ts-sq-dark { background-color: var(--sq-dark); }
+
+    .ts-sq-light.ts-sq-last { background-color: var(--sq-last-light); }
+    .ts-sq-dark.ts-sq-last { background-color: var(--sq-last-dark); }
+
+    .ts-sq-hl-rose::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(244, 63, 94, 0.4);
+      pointer-events: none;
+    }
+    .ts-sq-hl-emerald::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 185, 129, 0.36);
+      pointer-events: none;
+    }
+    .ts-sq-hl-amber::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(245, 158, 11, 0.38);
+      pointer-events: none;
+    }
+
+    .ts-sq-selected {
+      box-shadow: inset 0 0 0 3px #38bdf8;
+    }
+
+    .ts-sq-dot::before {
+      content: '';
+      position: absolute;
+      width: 28%;
+      height: 28%;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .ts-sq-capture::before {
+      content: '';
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      border: 4px solid rgba(15, 23, 42, 0.36);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .ts-piece-wrap {
+      position: relative;
+      width: 88%;
+      height: 88%;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ts-chess-piece {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ts-coord {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: clamp(7px, 1.8vw, 10px);
+      font-weight: 700;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ts-sq-light .ts-coord { color: var(--coord-on-light); }
+    .ts-sq-dark .ts-coord { color: var(--coord-on-dark); }
+    .ts-coord-rank { top: 2px; left: 3px; }
+    .ts-coord-file { bottom: 2px; right: 3px; }
+
+    /* Controls */
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.65rem;
+      min-width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-chess-surface);
+      border-color: var(--accent-chess);
+      color: var(--accent-chess);
+    }
+
+    .line-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: left;
+      width: 100%;
+    }
+
+    .line-chip:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .line-chip.active {
+      background: var(--accent-chess-surface);
+      border-color: var(--accent-chess);
+      color: var(--accent-chess);
+    }
+
+    .san-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.45rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .san-pill:hover {
+      background: var(--bg-chip-hover);
+    }
+
+    .san-pill.active {
+      background: var(--accent-chess);
+      color: #ffffff;
+    }
+
+    .drill-status-bar {
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      font-size: 0.8rem;
+    }
+
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary .arrow-down {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <div id="ts-nav-root"></div>
+
+  <!-- Main Container -->
+  <main class="chess-container">
+
+    <!-- Hero Header -->
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: var(--accent-chess-surface); color: var(--accent-chess); border: 1px solid var(--accent-chess-border);">
+        <span>♟️</span> Interactive Boards • Main Lines • Traps • Drill Mode
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
+        Chess Opening Studio
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        A practical, zero-bloat opening repertoire: <strong class="text-white">London System</strong> for <span class="font-mono">1. d4</span>, <strong class="text-white">principle-first blueprints</strong> for <span class="font-mono">1. e4</span>, and a unified <strong class="text-white">Caro-Kann / ...c6 Slav</strong> repertoire for Black.
+      </p>
+    </header>
+
+    <!-- 3-Track Switcher -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6" id="track-tabs">
+      <button type="button" class="track-tab active" data-track="london">♔ White: 1. d4 London</button>
+      <button type="button" class="track-tab" data-track="e4">♔ White: 1. e4 Principles</button>
+      <button type="button" class="track-tab" data-track="c6">♚ Black: ...c6 System</button>
+    </div>
+
+    <!-- Collapsible Track Strategy Guide -->
+    <details id="strategy-guide-details" class="ts-card chess-card mb-6 p-4 sm:p-5" open>
+      <summary class="flex items-center justify-between gap-2 cursor-pointer">
+        <div>
+          <span id="track-badge" class="ts-badge ts-badge-chess text-[10px] mb-1">White Repertoire</span>
+          <h2 id="guide-title" class="text-base sm:text-lg font-bold text-white">The London System Pyramid & Golden Rules</h2>
+        </div>
+        <span class="arrow-down transition-transform duration-200 text-xs text-slate-400 shrink-0">▼</span>
+      </summary>
+      <div class="mt-4 pt-4 border-t border-slate-800">
+        <p id="track-subtitle" class="text-xs text-slate-400 mb-3 leading-relaxed"></p>
+        <div id="guide-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </details>
+
+    <!-- Main Interactive Workspace -->
+    <section class="grid lg:grid-cols-12 gap-6 items-start mb-10">
+
+      <!-- Left: Chessboard & Controls -->
+      <div class="lg:col-span-6 ts-card chess-card p-3 sm:p-5">
+        <div id="chess-board-mount"></div>
+
+        <!-- Playback Toolbar -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4">
+          <button type="button" class="ctrl-btn" id="btn-start" title="First move (Home)" aria-label="Start">|◀</button>
+          <button type="button" class="ctrl-btn" id="btn-prev" title="Previous move (←)" aria-label="Previous">◀</button>
+          <button type="button" class="ctrl-btn" id="btn-auto" title="Auto-play" aria-label="Auto play">▶ Auto</button>
+          <button type="button" class="ctrl-btn" id="btn-next" title="Next move (→)" aria-label="Next">▶</button>
+          <button type="button" class="ctrl-btn" id="btn-end" title="Last move (End)" aria-label="End">▶|</button>
+          <button type="button" class="ctrl-btn" id="btn-flip" title="Flip board (f)" aria-label="Flip board">⇅ Flip</button>
+        </div>
+
+        <!-- Drill Mode Bar -->
+        <div class="mt-3 pt-3 border-t border-slate-800 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="btn-drill-toggle" class="ts-btn ts-btn-secondary text-xs py-1.5 px-3 flex-1">
+              🎯 Drill This Line
+            </button>
+            <button type="button" id="btn-hint" class="ts-btn ts-btn-secondary text-xs py-1.5 px-3 hidden">
+              💡 Hint
+            </button>
+          </div>
+          <div id="drill-status" class="drill-status-bar text-slate-400 hidden"></div>
+        </div>
+
+        <div class="text-center text-[10px] font-mono text-slate-500 mt-3 hidden sm:block">
+          Keys: ← → step • Home/End jump • f flip board
+        </div>
+      </div>
+
+      <!-- Right: Variation Picker, Move Coaching & Move Transcript -->
+      <div class="lg:col-span-6 space-y-4">
+
+        <!-- Variation Selector -->
+        <div class="ts-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">Lines, Variations & Traps</h3>
+            <span id="line-count-badge" class="text-[11px] font-mono text-slate-400">6 lines</span>
+          </div>
+          <div id="line-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Live Coaching Card -->
+        <div class="ts-card chess-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+            <div>
+              <div id="active-line-title" class="text-xs font-semibold text-slate-400">Classical Main Line</div>
+              <h3 id="coach-move-title" class="text-lg sm:text-xl font-extrabold font-mono text-white">Starting Position</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="coach-tag-badge" class="ts-badge ts-badge-chess text-[10px] font-mono">Start</span>
+              <span id="ply-counter" class="text-xs font-mono text-slate-400">0 / 15</span>
+            </div>
+          </div>
+          <p id="coach-comment" class="text-xs sm:text-sm text-slate-300 leading-relaxed min-h-[3.25rem]">
+            Step forward with → or click any move below to inspect tactical arrows and key strategic ideas.
+          </p>
+        </div>
+
+        <!-- Clickable SAN Move List -->
+        <div class="ts-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Move Transcript (Click to Jump)</h3>
+            <span class="text-[10px] font-mono text-slate-500">Arrows: 🟢 Plan • 🟡 Break • 🔴 Threat</span>
+          </div>
+          <div id="move-list" class="flex flex-wrap items-center gap-1 max-h-48 overflow-y-auto p-2 rounded-lg bg-slate-950/60 border border-slate-800"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Companion Note Link -->
+    <a href="/knowledge/#chess-opening-principles" class="ts-card chess-card p-4 sm:p-5 no-underline flex items-center justify-between gap-3">
+      <div>
+        <span class="ts-badge ts-badge-chess text-[10px] mb-1.5">Knowledge Note</span>
+        <div class="font-bold text-white text-sm">Chess Opening Principles & Repertoire Cheat Sheet</div>
+        <div class="text-xs text-slate-400 mt-0.5">Printable summary of the London pyramid, 5 rules for 1. e4, and the unified ...c6 Black map.</div>
+      </div>
+      <span style="color: var(--accent-chess);" class="font-bold shrink-0">→</span>
+    </a>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="ts-footer">
+    <p>&copy; <span id="ts-year"></span> threepscoot • Built with modern zero-build web standards • <a href="https://github.com/oscarsaleta/oscarsaleta.github.io" target="_blank">GitHub</a></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/js/nav.js?v=3"></script>
+  <script src="/assets/js/cmdk.js?v=3"></script>
+  <script src="/chess/chess-board.js?v=3"></script>
+  <script src="/chess/openings-data.js?v=3"></script>
+
+  <script>
+    document.getElementById('ts-year').textContent = new Date().getFullYear();
+
+    // Collapse strategy guide by default on small phones so the board is above the fold
+    if (window.innerWidth <= 640) {
+      document.getElementById('strategy-guide-details').removeAttribute('open');
+    }
+
+    const { compileLine, ChessBoardWidget } = window.ThreepscootChess;
+    const REPERTOIRE = window.CHESS_REPERTOIRE;
+
+    let activeTrackId = 'london';
+    let activeLineId = null;
+    let compiledPlies = [];
+
+    const boardMount = document.getElementById('chess-board-mount');
+    const autoBtn = document.getElementById('btn-auto');
+    const drillToggleBtn = document.getElementById('btn-drill-toggle');
+    const hintBtn = document.getElementById('btn-hint');
+    const drillStatusEl = document.getElementById('drill-status');
+
+    const widget = new ChessBoardWidget(boardMount, {
+      orientation: 'w',
+      onPlyChange(plyObj, plyIdx, maxPly) {
+        updateCoachPanel(plyObj, plyIdx, maxPly);
+        document.querySelectorAll('.san-pill').forEach(p => {
+          p.classList.toggle('active', parseInt(p.dataset.ply, 10) === plyIdx);
+        });
+        const activePill = document.querySelector(`.san-pill[data-ply="${plyIdx}"]`);
+        if (activePill) activePill.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+        if (!widget.autoTimer) {
+          autoBtn.textContent = '▶ Auto';
+          autoBtn.classList.remove('active');
+        }
+      },
+      onDrillEvent(ev) {
+        if (ev.type === 'stop') {
+          drillStatusEl.classList.add('hidden');
+          hintBtn.classList.add('hidden');
+          drillToggleBtn.textContent = '🎯 Drill This Line';
+          drillToggleBtn.classList.remove('active');
+          return;
+        }
+        drillStatusEl.classList.remove('hidden');
+        hintBtn.classList.remove('hidden');
+        if (ev.type === 'start' || ev.type === 'your-turn') {
+          const sideName = widget.userSide === 'w' ? 'White' : 'Black';
+          drillStatusEl.innerHTML = `<strong style="color: var(--accent-brand);">Your turn (${sideName}):</strong> Click a piece and play the next book move.`;
+        } else if (ev.type === 'correct') {
+          drillStatusEl.innerHTML = `<strong style="color: var(--accent-running);">✓ Correct! (${ev.san})</strong>`;
+        } else if (ev.type === 'wrong') {
+          drillStatusEl.innerHTML = `<strong style="color: var(--accent-chess);">✗ Not the book move.</strong> Try again or click Hint!`;
+        } else if (ev.type === 'hint') {
+          drillStatusEl.innerHTML = `<strong style="color: var(--accent-brand);">Hint:</strong> Move from <span class="font-mono">${ev.from}</span> → <span class="font-mono">${ev.to}</span>`;
+        } else if (ev.type === 'complete') {
+          hintBtn.classList.add('hidden');
+          drillStatusEl.innerHTML = `<strong style="color: var(--accent-running);">🏆 Line Mastered!</strong> Click "Drill This Line" to replay or pick another line.`;
+        }
+      }
+    });
+
+    function tagBadgeClass(tag) {
+      if (!tag) return 'ts-badge-chess';
+      const t = tag.toLowerCase();
+      if (t.includes('trap') || t.includes('blunder') || t.includes('mate') || t.includes('attack')) return 'ts-badge-chess';
+      if (t.includes('main') || t.includes('key') || t.includes('plan')) return 'ts-badge-running';
+      if (t.includes('blueprint') || t.includes('rule')) return 'ts-badge-kb';
+      return 'ts-badge-coffee';
+    }
+
+    function updateCoachPanel(plyObj, plyIdx, maxPly) {
+      const moveNumLabel = plyIdx === 0
+        ? 'Starting Position'
+        : `${plyObj.moveNumber}.${plyObj.side === 'b' ? '..' : ''} ${plyObj.san}`;
+
+      document.getElementById('coach-move-title').textContent = moveNumLabel;
+      document.getElementById('ply-counter').textContent = `${plyIdx} / ${maxPly}`;
+
+      const badge = document.getElementById('coach-tag-badge');
+      if (plyObj.tag) {
+        badge.textContent = plyObj.tag;
+        badge.className = `ts-badge ${tagBadgeClass(plyObj.tag)} text-[10px] font-mono`;
+        badge.style.display = 'inline-flex';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      if (widget.drillMode && plyIdx < maxPly) {
+        document.getElementById('coach-comment').textContent = 'Drill mode active — find the book move on the board! (Coaching reveals after the move.)';
+      } else {
+        document.getElementById('coach-comment').textContent = plyObj.comment || 'Natural developing move.';
+      }
+    }
+
+    function renderMoveList() {
+      const list = document.getElementById('move-list');
+      list.innerHTML = '';
+
+      if (widget.drillMode) {
+        list.innerHTML = '<div class="text-xs text-slate-400 p-2 w-full text-center">Move transcript hidden while Drill Mode is active.</div>';
+        return;
+      }
+
+      for (let i = 1; i < compiledPlies.length; i++) {
+        const p = compiledPlies[i];
+        if (p.side === 'w') {
+          const numSpan = document.createElement('span');
+          numSpan.className = 'text-[11px] font-mono text-slate-500 ml-1.5 mr-0.5';
+          numSpan.textContent = `${p.moveNumber}.`;
+          list.appendChild(numSpan);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `san-pill ${i === widget.currentPly ? 'active' : ''}`;
+        btn.dataset.ply = i;
+        btn.textContent = p.san;
+        btn.addEventListener('click', () => {
+          widget.stopAutoPlay();
+          widget.goTo(i);
+        });
+        list.appendChild(btn);
+      }
+    }
+
+    function selectLine(lineId) {
+      const track = REPERTOIRE[activeTrackId];
+      const line = track.lines.find(l => l.id === lineId) || track.lines[0];
+      activeLineId = line.id;
+
+      document.querySelectorAll('.line-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.lineId === activeLineId);
+      });
+
+      document.getElementById('active-line-title').textContent = `${line.title} (${line.tag})`;
+      compiledPlies = compileLine(line);
+      widget.loadLine(compiledPlies, track.perspective);
+      renderMoveList();
+    }
+
+    function selectTrack(trackId, updateHash) {
+      if (!REPERTOIRE[trackId]) trackId = 'london';
+      activeTrackId = trackId;
+      const track = REPERTOIRE[trackId];
+
+      if (updateHash !== false) {
+        history.replaceState(null, '', `#${trackId}`);
+      }
+
+      document.querySelectorAll('.track-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.track === trackId);
+      });
+
+      document.getElementById('track-badge').textContent = track.badge;
+      document.getElementById('guide-title').textContent = track.guideTitle;
+      document.getElementById('track-subtitle').textContent = track.subtitle;
+      document.getElementById('line-count-badge').textContent = `${track.lines.length} lines`;
+
+      const guideGrid = document.getElementById('guide-cards-grid');
+      guideGrid.innerHTML = track.guideCards.map(c => `
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs">
+          <div class="font-bold text-white mb-1">${c.title}</div>
+          <p class="text-slate-400 leading-relaxed">${c.text}</p>
+        </div>
+      `).join('');
+
+      const lineGrid = document.getElementById('line-selector-grid');
+      lineGrid.innerHTML = '';
+      track.lines.forEach(line => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'line-chip';
+        chip.dataset.lineId = line.id;
+        chip.innerHTML = `
+          <div class="flex items-center justify-between w-full gap-1.5">
+            <span class="font-bold text-white text-xs">${line.title}</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full shrink-0" style="background: var(--accent-chess-surface); color: var(--accent-chess);">${line.tag}</span>
+          </div>
+          <span class="text-[10px] text-slate-400 mt-0.5 line-clamp-1">${Math.ceil(line.moves.length / 2)} moves</span>
+        `;
+        chip.addEventListener('click', () => selectLine(line.id));
+        lineGrid.appendChild(chip);
+      });
+
+      // Reset drill mode when switching tracks
+      if (widget.drillMode) {
+        widget.setDrillMode(false);
+      }
+
+      selectLine(track.lines[0].id);
+    }
+
+    // Track Tab Listeners
+    document.querySelectorAll('.track-tab').forEach(tab => {
+      tab.addEventListener('click', () => selectTrack(tab.dataset.track, true));
+    });
+
+    // Playback Controls
+    document.getElementById('btn-start').addEventListener('click', () => { widget.stopAutoPlay(); widget.start(); });
+    document.getElementById('btn-prev').addEventListener('click', () => { widget.stopAutoPlay(); widget.prev(); });
+    document.getElementById('btn-next').addEventListener('click', () => { widget.stopAutoPlay(); widget.next(); });
+    document.getElementById('btn-end').addEventListener('click', () => { widget.stopAutoPlay(); widget.end(); });
+    document.getElementById('btn-flip').addEventListener('click', () => widget.flip());
+
+    autoBtn.addEventListener('click', () => {
+      if (widget.drillMode) return;
+      const running = widget.toggleAutoPlay();
+      autoBtn.textContent = running ? '⏸ Pause' : '▶ Auto';
+      autoBtn.classList.toggle('active', running);
+    });
+
+    drillToggleBtn.addEventListener('click', () => {
+      const nextState = !widget.drillMode;
+      const track = REPERTOIRE[activeTrackId];
+      widget.setDrillMode(nextState, track.perspective);
+      if (nextState) {
+        drillToggleBtn.textContent = 'Exit Drill Mode';
+        drillToggleBtn.classList.add('active');
+      } else {
+        drillToggleBtn.textContent = '🎯 Drill This Line';
+        drillToggleBtn.classList.remove('active');
+      }
+      renderMoveList();
+    });
+
+    hintBtn.addEventListener('click', () => widget.showHint());
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const cmdk = document.getElementById('ts-cmdk-modal-root');
+      if (cmdk && cmdk.classList.contains('open')) return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (!widget.drillMode) { widget.stopAutoPlay(); widget.next(); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (!widget.drillMode) { widget.stopAutoPlay(); widget.prev(); }
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        if (!widget.drillMode) { widget.stopAutoPlay(); widget.start(); }
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        if (!widget.drillMode) { widget.stopAutoPlay(); widget.end(); }
+      } else if (e.key.toLowerCase() === 'f') {
+        widget.flip();
+      }
+    });
+
+    // Hash routing (#london, #e4, #c6)
+    function initFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      selectTrack(REPERTOIRE[hash] ? hash : 'london', false);
+    }
+
+    window.addEventListener('hashchange', initFromHash);
+    initFromHash();
+  </script>
+</body>
+</html>

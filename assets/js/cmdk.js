@@ -16,8 +16,8 @@
       url: '/coffee/'
     },
     {
-      title: 'Espresso Extraction Lab',
-      subtitle: 'Dial-in basics, puck prep & interactive recipes: Turbo, Allongé, Sprover',
+      title: 'Espresso Lab (Zuriga E2-S & G2-GBW)',
+      subtitle: 'Modern espresso, Turbo, Blooming, Allongé & Sprover tailored to 93°C / 9 bar',
       category: 'Hobbies & Tools',
       badge: 'Espresso',
       badgeClass: 'ts-badge-coffee',
@@ -25,8 +25,8 @@
       url: '/espresso/'
     },
     {
-      title: 'Pourover Coffee Lab',
-      subtitle: 'Lance Hedrick 2-pour method, sensory compass & dial-in guide',
+      title: 'Pour-Over Filter Lab (Ratio Recipes)',
+      subtitle: 'One-and-Done, Two-and-Through, Tetsu Kasuya 10-Pour & synced live timer',
       category: 'Hobbies & Tools',
       badge: 'Filter',
       badgeClass: 'ts-badge-coffee',
@@ -34,13 +34,49 @@
       url: '/pourover/'
     },
     {
-      title: 'Turbo Shot & Espresso Recipes',
-      subtitle: '6-bar fast extraction, relative grind shift gauge & ratio calculator',
+      title: 'Turbo Shot & G2-GBW Dial Calculator',
+      subtitle: 'Fixed 9-bar modern espresso matrix & live 1–10 stepless ramp gauge',
       category: 'Hobbies & Tools',
-      badge: 'Espresso',
+      badge: 'Zuriga',
       badgeClass: 'ts-badge-coffee',
       icon: '⚡',
       url: '/espresso/'
+    },
+    {
+      title: 'Chess Opening Studio',
+      subtitle: 'Interactive boards & drill mode: London System, 1. e4 Principles & Caro-Kann/c6',
+      category: 'Hobbies & Tools',
+      badge: 'Chess',
+      badgeClass: 'ts-badge-chess',
+      icon: '♟️',
+      url: '/chess/'
+    },
+    {
+      title: 'London System (1. d4 Lines & Traps)',
+      subtitle: 'Main lines, Qb6 counterplay, Anti-KID attack, Nb5 & poisoned b2 traps',
+      category: 'Hobbies & Tools',
+      badge: 'White',
+      badgeClass: 'ts-badge-chess',
+      icon: '♔',
+      url: '/chess/#london'
+    },
+    {
+      title: '1. e4 Opening Principles & Blueprints',
+      subtitle: '5 golden rules with low-theory guides vs e5, Sicilian, French & Caro-Kann',
+      category: 'Hobbies & Tools',
+      badge: 'White',
+      badgeClass: 'ts-badge-chess',
+      icon: '♔',
+      url: '/chess/#e4'
+    },
+    {
+      title: 'Caro-Kann & c6 Black Repertoire',
+      subtitle: 'Countering 1. e4 (Caro-Kann + trap alerts) & 1. d4 (Slav / Anti-London)',
+      category: 'Hobbies & Tools',
+      badge: 'Black',
+      badgeClass: 'ts-badge-chess',
+      icon: '♚',
+      url: '/chess/#c6'
     },
     {
       title: 'Endurance & Ultra Nutrition',
@@ -107,6 +143,15 @@
       url: '/knowledge/#catalan-verb-patterns'
     },
     {
+      title: 'Chess Opening Principles & Repertoire Map',
+      subtitle: 'London System pyramid, 5 golden rules for 1. e4, and unified ...c6 Black system',
+      category: 'Knowledge Base',
+      badge: 'Note',
+      badgeClass: 'ts-badge-chess',
+      icon: '📄',
+      url: '/knowledge/#chess-opening-principles'
+    },
+    {
       title: 'Developer CLI & Git Cheatsheet',
       subtitle: 'Handy git aliases, debugging commands, and shell optimizations',
       category: 'Knowledge Base',
@@ -116,6 +161,15 @@
       url: '/knowledge/#developer-cheatsheet'
     },
     // Quick Actions
+    {
+      title: 'Switch Theme (Auto / Light / Dark)',
+      subtitle: 'Cycle site theme and sync with device appearance settings',
+      category: 'Preferences',
+      badge: 'Theme',
+      badgeClass: 'ts-badge-kb',
+      icon: '🌗',
+      action: () => window.threepscootTheme && window.threepscootTheme.cycle()
+    },
     {
       title: 'Go to Home / Portal',
       subtitle: 'Return to the main dashboard',
@@ -152,7 +206,7 @@
           </div>
           <div id="ts-cmdk-list" class="ts-cmdk-list"></div>
           <div class="ts-cmdk-footer">
-            <div>Navigate with <span class="ts-kbd">↑</span> <span class="ts-kbd">↓</span> &bull; Open with <span class="ts-kbd">↵</span></div>
+            <div>Navigate with <span class="ts-kbd">↑</span> <span class="ts-kbd">↓</span> • Open with <span class="ts-kbd">↵</span></div>
             <div><span>threepscoot</span></div>
           </div>
         </div>
@@ -335,9 +389,10 @@
     close: closeCmdk
   };
 
-  // Bind any button with data-cmdk-trigger
+  // Bind any non-nav button with data-cmdk-trigger (nav.js binds its own button)
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-cmdk-trigger]').forEach(btn => {
+      if (btn.closest('#ts-nav-root')) return;
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         openCmdk();
